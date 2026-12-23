@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pawstel 3D Studio | Design your collar</title>
+<meta name="description" content="Design a Pawstel Classic Collar in a photoreal 3D studio: waterproof matte silicone, chunky name charms and matching add-ons.">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23B39CCB'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='9' cy='14' rx='2.4' ry='3.4'/%3E%3Cellipse cx='13.5' cy='9.5' rx='2.4' ry='3.6'/%3E%3Cellipse cx='18.5' cy='9.5' rx='2.4' ry='3.6'/%3E%3Cellipse cx='23' cy='14' rx='2.4' ry='3.4'/%3E%3Cpath d='M16 15c4 0 7 4 6 7s-4 1.5-6 1.5-5 1.5-6-1.5 2-7 6-7z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6EC;--paper:#FFFDF8;--ink:#372C45;--soft:#776C86;--line:#EBE2D3;--peri:#5F74BF;--peri-d:#4C60A8;--tint:#F3EEF9;--disp:"Fredoka","Nunito",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:600 15px/1.45 var(--body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 408px;height:100vh;height:100dvh}
+/* stage */
+.stage{position:relative;overflow:hidden;background:#F3EADB;min-width:0}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+#gl.drag{cursor:grabbing}#gl.pick{cursor:pointer}
+.brand{position:absolute;left:28px;top:22px;display:flex;align-items:center;gap:14px;pointer-events:none}
+.brand img{height:46px;width:auto;display:block}
+.pills{display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(255,253,248,.86);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 6px 22px rgba(80,58,40,.10)}
+.pills button{padding:9px 16px;border-radius:99px;font-weight:700;font-size:14px;color:var(--soft);white-space:nowrap;transition:background .2s,color .2s}
+.pills button:hover{color:var(--ink)}
+.pills button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cams{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 24px)}
+.tools{position:absolute;right:22px;top:22px;display:flex;gap:8px}
+.tool{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:99px;background:rgba(255,253,248,.86);font-weight:700;font-size:14px;color:var(--ink);box-shadow:0 6px 22px rgba(80,58,40,.10)}
+.tool svg{width:18px;height:18px;flex:none}
+.tool[aria-pressed=true]{background:var(--ink);color:#fff}
+.load{position:absolute;inset:0;display:grid;place-items:center;background:#F6EFE2;transition:opacity .6s;text-align:center;padding:24px;color:var(--soft)}
+.load.off{opacity:0;pointer-events:none}
+.load b{display:block;font:500 22px var(--disp);color:var(--ink);margin-bottom:4px}
+/* panel */
+.panel{display:flex;flex-direction:column;min-height:0;background:var(--paper);border-left:1px solid var(--line)}
+.scroll{flex:1;overflow-y:auto;padding:28px 28px 12px;scrollbar-width:thin;scrollbar-color:#DDD2C0 transparent}
+h1{font:500 29px/1.12 var(--disp);margin:0 0 6px;text-wrap:balance}
+.lead{margin:0 0 18px;color:var(--soft)}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
+.look{border:1px solid var(--line);border-radius:14px;padding:10px 6px 9px;text-align:center;font:500 16px var(--disp);letter-spacing:.03em;background:#fff;transition:border-color .2s}
+.look:hover{border-color:var(--peri)}
+.look i{display:block;height:9px;border-radius:9px;margin:0 8px 7px}
+section{padding:18px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px}
+h2{font:500 17px var(--disp);margin:0}
+.h span{color:var(--soft);font-size:14px;text-align:right}
+.name{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px 16px;font:500 24px var(--disp);letter-spacing:.09em;text-transform:uppercase}
+.name:focus{outline:0;border-color:var(--peri);box-shadow:0 0 0 4px rgba(95,116,191,.16)}
+.name::placeholder{color:#CBC1B4}
+.beads{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;min-height:36px}
+.bead{width:34px;height:36px;border-radius:11px;font:600 18px var(--disp);display:grid;place-items:center;color:#4A3D5C;box-shadow:inset 0 -2px 0 rgba(60,40,80,.09)}
+.bead svg{width:20px;height:20px}
+.hint{margin:8px 0 0;font-size:13.5px;color:var(--soft)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(60,40,80,.12);position:relative}
+.sw button[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border:2px solid var(--ink);border-radius:50%}
+.sw .rain{background:conic-gradient(#EDB3C2 0 25%,#F4E5AA 0 50%,#B5D9F3 0 75%,#C9BBE8 0)}
+.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gear button{border:1.5px solid var(--line);border-radius:14px;padding:9px 6px 9px;font-size:13.5px;font-weight:700;line-height:1.2;background:#fff;display:flex;flex-direction:column;align-items:stretch;text-align:center}
+.gear i{display:block;height:26px;border-radius:9px;margin-bottom:8px}
+.gear button[aria-pressed=true],.look[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#F4EDE1;border-radius:13px;padding:4px;gap:2px}
+.seg button{padding:9px 4px;border-radius:10px;font-weight:700;font-size:14px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(70,50,30,.14)}
+.row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.row>label,.row>span:first-child{width:44px;color:var(--soft);font-size:14px;flex:none}
+.row .seg{flex:1}.seg svg{width:20px;height:20px;display:block;margin:auto}
+.dot{width:32px;height:32px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(60,40,80,.14)}
+.dot:disabled{opacity:.3;cursor:default}
+.add{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;text-align:left}
+.add b{display:block;font-weight:700}.add small{color:var(--soft);font-size:13.5px;font-weight:600}
+.add>span:first-child{flex:1}.add .p{color:var(--soft);font-variant-numeric:tabular-nums;font-size:14px}
+.sws{width:44px;height:26px;border-radius:99px;background:#DDD3C4;position:relative;flex:none;transition:background .2s}
+.sws::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+[aria-pressed=true]>.sws,[aria-checked=true]>.sws{background:var(--peri)}
+[aria-checked=true]>.sws::after{transform:translateX(18px)}
+.sub{padding:2px 0 10px}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:500 17px var(--disp);list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--soft)}
+details[open] summary::after{content:"\2212"}
+dl{margin:12px 0 0}dt{font-weight:800;margin-top:12px}dd{margin:2px 0 0;color:var(--soft);font-size:14.5px}
+.foot{border-top:1px solid var(--line);padding:14px 28px calc(18px + env(safe-area-inset-bottom));background:var(--paper)}
+.lines{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.lines span:nth-child(even){text-align:right}.lines .save{color:#3F7D5C}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 12px}
+.tot span{font:500 17px var(--disp)}.tot strong{font:500 29px/1 var(--disp);font-variant-numeric:tabular-nums}
+.act{display:flex;gap:8px}
+.cta{flex:1;display:grid;place-items:center;height:52px;border-radius:16px;background:var(--peri);color:#fff;font:500 17px var(--disp);text-decoration:none;transition:background .2s}
+.cta:hover{background:var(--peri-d)}
+.ico{width:52px;height:52px;border-radius:16px;border:1.5px solid var(--line);display:grid;place-items:center;background:#fff}
+.ico svg{width:21px;height:21px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,12px);background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1180px) and (min-width:901px){.app{grid-template-columns:minmax(0,1fr) 360px}.scroll{padding:24px 20px 10px}.foot{padding-left:20px;padding-right:20px}.pills button{padding:9px 12px}}
+@media (max-width:900px){
+ html,body{height:auto}.app{display:block;height:auto}
+ .stage{position:sticky;top:0;height:52vh;height:52svh;min-height:300px;z-index:2;box-shadow:0 8px 24px rgba(80,58,40,.10)}
+ .brand{left:14px;top:12px}.brand img{height:32px}
+ .tools{right:10px;top:10px;gap:6px}.tool{width:40px;height:40px;padding:0;justify-content:center}.tool span{display:none}
+ .cams{bottom:10px}.pills{padding:4px;gap:0}.pills button{padding:8px 11px;font-size:13px}
+ .panel{border-left:0}.scroll{overflow:visible;padding:22px 18px 8px}
+ .foot{position:sticky;bottom:0;z-index:3;padding:10px 18px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(80,58,40,.08)}
+ .lines{display:none}.tot{margin:0 0 8px}.tot strong{font-size:24px}.cta,.ico{height:46px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="stage" id="stage">
+    <canvas id="gl" tabindex="0" role="img" aria-label="Live 3D preview of your Pawstel collar. Drag or use the arrow keys to turn it."></canvas>
+    <div class="load" id="load"><div><b>Setting up the studio</b><span id="loadmsg">Placing lights and moulding your charms.</span></div></div>
+    <div class="brand"><img id="logo" alt="Pawstel" width="560" height="186"></div>
+    <div class="tools">
+      <button class="tool" id="spin" aria-pressed="false" aria-label="Turntable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 3v4.5h-4.5"/></svg><span>Turntable</span></button>
+      <button class="tool" id="reset" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Reset view</span></button>
+    </div>
+    <div class="pills cams" id="cams" role="group" aria-label="Camera"></div>
+  </main>
+
+  <aside class="panel" aria-label="Design controls">
+    <div class="scroll">
+      <h1>Design your Classic Collar</h1>
+      <p class="lead">Waterproof matte silicone, moulded in one colour.</p>
+      <div class="looks" id="looks" role="group" aria-label="Signature looks"></div>
+
+      <section>
+        <div class="h"><h2><label for="name">Name</label></h2><span id="count"></span></div>
+        <input class="name" id="name" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your pup">
+        <div class="beads" id="beads"></div>
+        <p class="hint">Tap a letter here or on the collar to change its colour.</p>
+      </section>
+
+      <section>
+        <div class="h"><h2>Charm colour</h2><span id="charmLbl"></span></div>
+        <div class="sw" id="charmCols" role="group" aria-label="Charm colour"></div>
+      </section>
+
+      <section>
+        <div class="h"><h2>Shape charms</h2><span>AED 5 each</span></div>
+        <div class="row"><span>Left</span><div class="seg" id="shL" role="group" aria-label="Left shape"></div><button class="dot" id="dotL" aria-label="Change left shape colour"></button></div>
+        <div class="row"><span>Right</span><div class="seg" id="shR" role="group" aria-label="Right shape"></div><button class="dot" id="dotR" aria-label="Change right shape colour"></button></div>
+      </section>
+
+      <section>
+        <div class="h"><h2>Collar colour</h2></div>
+        <div class="gear" id="gear" role="group" aria-label="Collar colour"></div>
+      </section>
+
+      <section>
+        <div class="h"><h2>Size</h2><span id="sizeLbl"></span></div>
+        <div class="seg" id="sizes" role="group" aria-label="Size"></div>
+      </section>
+
+      <section>
+        <div class="h"><h2>Complete the set</h2></div>
+        <button class="add" id="aLeash" role="switch"><span><b>Matching leash</b><small>Satin silver snap hook</small></span><span class="p">AED 79</span><i class="sws"></i></button>
+        <div class="sub" id="placeBox" hidden><div class="seg" id="place" role="group" aria-label="Where the name goes"></div></div>
+        <button class="add" id="aHarness" role="switch"><span><b>Step-in harness</b><small>Colour-matched, fully adjustable</small></span><span class="p">AED 130</span><i class="sws"></i></button>
+        <button class="add" id="aHolder" role="switch"><span><b>Squishy bone poop bag holder</b><small>Includes 2 free charms</small></span><span class="p">AED 59</span><i class="sws"></i></button>
+        <div class="sub" id="holderBox" hidden><div class="gear" id="holderCols" role="group" aria-label="Holder colour"></div></div>
+      </section>
+
+      <section>
+        <div class="h"><h2>Studio lighting</h2></div>
+        <div class="seg" id="lights" role="group" aria-label="Studio lighting"></div>
+        <div class="h" style="margin-top:18px"><h2>Surface</h2></div>
+        <div class="seg" id="surface" role="group" aria-label="Surface"></div>
+      </section>
+
+      <details>
+        <summary>What's upgraded</summary>
+        <dl>
+          <dt>Geometry from the real product</dt><dd>Buckle, slider, D-ring and rivets were re-measured from the product close-ups. The strap is now one continuous ribbon that wraps the buckle bar, doubles back through the slider and lifts over the D-ring.</dd>
+          <dt>Charms that hug the strap</dt><dd>The original traced letter outlines, rebuilt with rounder moulded edges, bent to the strap radius and spaced by their actual silhouettes.</dd>
+          <dt>Matte silicone</dt><dd>Physically based material with soft sheen, a fine moulded grain and uneven roughness, with colour calibrated so the pastels match their swatches.</dd>
+          <dt>Recessed Pawstel mark</dt><dd>The official logo is pressed into the buckle face with its own relief and edge shading.</dd>
+          <dt>Studio light and shadow</dt><dd>Three purpose-built softbox environments, real shadows that soften with distance, and a seamless curved backdrop. The previous model had no shadow casting.</dd>
+          <dt>Waterproof view</dt><dd>Refractive water beads settle on the strap, charms and buckle.</dd>
+          <dt>Studio controls</dt><dd>Four camera positions, three lighting set-ups, a turntable and high-resolution picture export.</dd>
+        </dl>
+      </details>
+    </div>
+
+    <div class="foot">
+      <div class="lines" id="lines"></div>
+      <div class="tot"><span>Total</span><strong id="total" aria-live="polite"></strong></div>
+      <div class="act">
+        <a class="cta" id="order" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <button class="ico" id="link" aria-label="Copy a link to this design" title="Copy design link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg></button>
+        <button class="ico" id="shot" aria-label="Save a picture" title="Save a picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      </div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* 1) STATE, PRICING AND UI. Runs without WebGL; the 3D module below only subscribes to this state. */
+"use strict";
+window.PAWSTEL_LOGO = "data:image/png;base64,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";
+/* Charm outlines traced from Pawstel's own letter boards (same data as designer.html): ring 0 = silhouette, others = holes. */
+const GLYPHS = (() => {
+  const G = {"idx":{"A":[128,40],"B":[128,40,40],"C":[128],"D":[128,40],"E":[128],"F":[128],"G":[128],"H":[128],"I":[128],"J":[128],"K":[128],"L":[128],"M":[128],"N":[128],"O":[128,40],"P":[128,40],"Q":[128,40],"R":[128,40],"S":[128],"T":[128],"U":[128],"V":[128],"W":[128],"X":[128],"Y":[128],"Z":[128],"heart":[144,40],"star":[144,40],"flower":[144,48],"paw":[144]},"b64":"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","pads":[["e",-0.53,0.06,0.15,0.235,0.4],["e",-0.21,0.4,0.16,0.25,0.12],["e",0.21,0.4,0.16,0.25,-0.12],["e",0.53,0.06,0.15,0.235,-0.4],["pad",0,-0.4,0.43,0.31]]}, raw = atob(G.b64), out = {}; let off = 0;
+  const rd = () => { const v = raw.charCodeAt(off) | (raw.charCodeAt(off + 1) << 8); off += 2; return (v >= 32768 ? v - 65536 : v) / 4000; };
+  Object.keys(G.idx).forEach(k => { out[k] = G.idx[k].map(n => { const r = []; for (let i = 0; i < n; i++) { const x = rd(); r.push([x, rd()]); } return r; }); });
+  const GROW = { A: 1.5, B: 1.25, D: 1.3, O: 1.35, P: 1.2, Q: 1.2 };   // counters opened to the size seen on the real letters
+  Object.keys(GROW).forEach(k => { for (let h = 1; h < out[k].length; h++) { const r = out[k][h]; let cx = 0, cy = 0; r.forEach(p => { cx += p[0] / r.length; cy += p[1] / r.length; });
+    out[k][h] = r.map(p => [cx + (p[0] - cx) * GROW[k], cy + (p[1] - cy) * GROW[k]]); } });
+  out._pads = G.pads; return out;
+})();
+function pawPads(o) {
+  let cx = 0, cy = 0, mx = 1e9, Mx = -1e9; o.forEach(p => { cx += p[0] / o.length; cy += p[1] / o.length; mx = Math.min(mx, p[0]); Mx = Math.max(Mx, p[0]); });
+  const hw = (Mx - mx) / 2;
+  return GLYPHS._pads.map(p => {
+    const ex = cx + p[1] * hw, ey = cy + p[2] * hw, pts = [], n = 44;
+    for (let i = 0; i < n; i++) { const a = -i / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+      if (p[0] === "e") { const x = p[3] * hw * c, y = p[4] * hw * s, r = p[5]; pts.push([ex + x * Math.cos(r) - y * Math.sin(r), ey + x * Math.sin(r) + y * Math.cos(r)]); }
+      else pts.push([ex + p[3] * hw * (1 - .28 * Math.max(0, s)) * c, ey + p[4] * hw * (s < 0 ? 1 - .12 * Math.pow(Math.cos(2 * a), 2) : 1) * s]); }
+    return pts;
+  });
+}
+const GEAR = [["Cornflower Blue", "#8A93D2"], ["Lilac Dream", "#B39CCB"], ["Sunshine Yellow", "#EEC632"]];
+const CHARM = [["Lilac", "#C9BBE8"], ["Baby Blue", "#B5D9F3"], ["Baby Pink", "#EDB3C2"], ["Butter Yellow", "#F4E5AA"], ["Cream White", "#FAF4E8"]];
+const HOLD = [["Light Blue", "#9FCDF0"], ["Pastel Green", "#BFE0A8"], ["Lilac Dream", "#C9B6EA"]];
+const HEX = Object.fromEntries(GEAR.concat(CHARM)), HOLD_HEX = Object.fromEntries(HOLD);
+const RAINBOW = ["Baby Pink", "Butter Yellow", "Baby Blue", "Lilac"], CYCLE = CHARM.map(c => c[0]);
+const SIZES = ["XS", "S", "M", "L", "XL"], SHAPES = ["", "paw", "heart", "flower", "star"], MAX = 10;
+const LIGHTS = [["softbox", "Softbox"], ["morning", "Dubai Morning"], ["golden", "Golden Hour"]];
+const CAMS = [["hero", "3/4 Studio"], ["front", "Front Name"], ["buckle", "Buckle"], ["top", "Top Flat-Lay"]];
+const LOOKS = [
+  { name: "TEDY",  collar: "Cornflower Blue", col: "Butter Yellow", L: "", R: "star", rc: "Baby Blue" },
+  { name: "MOCHI", collar: "Lilac Dream",     col: "Baby Pink",     L: "", R: "flower", rc: "Baby Pink" },
+  { name: "MAX",   collar: "Sunshine Yellow", col: "Lilac",         L: "", R: "paw",  rc: "Lilac" }];
+/* Prices and bundles: same figures as the shop's pricing.js. units = [collar, leash, harness, holder] */
+const SINGLE = [105, 79, 130, 59], UNIT = ["Classic Collar", "Classic Leash", "Step-in Harness", "Poop Bag Holder"], LETTER = 5;
+const BUNDLES = [["Ultimate Full Set", [1,1,1,1], 335], ["Trio: collar, leash, harness", [1,1,1,0], 290], ["Harness, leash, holder trio", [0,1,1,1], 239], ["Collar, leash, holder trio", [1,1,0,1], 209], ["Duo: harness, leash", [0,1,1,0], 195], ["Duo: collar, leash", [1,1,0,0], 160], ["Leash, holder duo", [0,1,0,1], 129]];
+
+const state = { name: "TEDY", letters: [], mode: "Butter Yellow", collar: "Cornflower Blue", size: "M", L: "", Lc: "Butter Yellow", R: "star", Rc: "Baby Blue",
+  leash: false, harness: false, holder: false, holderCol: "Light Blue", place: "collar", light: "softbox", wet: false, cam: "hero", spin: false };
+const subs = [], $ = id => document.getElementById(id);
+const clean = s => String(s || "").normalize("NFD").toUpperCase().replace(/[^A-Z]/g, "").slice(0, MAX);
+function seq() {
+  const a = []; if (state.L) a.push({ id: state.L, col: state.Lc, key: "L" });
+  state.name.split("").forEach((ch, i) => a.push({ id: ch, col: state.letters[i], key: i }));
+  if (state.R) a.push({ id: state.R, col: state.Rc, key: "R" }); return a;
+}
+function paint() { state.letters = state.name.split("").map((_, i) => state.mode === "rainbow" ? RAINBOW[i % 4] : state.mode === "custom" ? state.letters[i] || state.letters[i - 1] || "Butter Yellow" : state.mode); }
+function cycle(key) {
+  const nx = c => CYCLE[(CYCLE.indexOf(c) + 1) % CYCLE.length];
+  if (key === "L") state.Lc = nx(state.Lc); else if (key === "R") state.Rc = nx(state.Rc);
+  else { state.letters[key] = nx(state.letters[key]); state.mode = "custom"; }
+  emit();
+}
+function price() {
+  const u = [1, +state.leash, +state.harness, +state.holder], full = u.reduce((n, v, i) => n + v * SINGLE[i], 0);
+  let best = { t: full, b: null };
+  BUNDLES.forEach(b => { if (b[1].every((v, i) => v <= u[i])) { const t = b[2] + u.reduce((n, v, i) => n + (v - b[1][i]) * SINGLE[i], 0); if (t < best.t) best = { t, b }; } });
+  const n = seq().length, sets = state.leash && state.place === "both" ? 2 : 1, lines = [];
+  if (best.b) lines.push([best.b[0], best.b[2]]);
+  u.forEach((v, i) => { if (v && !(best.b && best.b[1][i])) lines.push([UNIT[i], SINGLE[i]]); });
+  if (n) lines.push([(sets === 2 ? "Charms × " + n + ", on collar and leash" : "Charms × " + n), n * sets * LETTER]);
+  return { lines, total: best.t + n * sets * LETTER, save: full - best.t };
+}
+function describe() {
+  const s = state, p = price(), sh = (k, c) => k ? k + " (" + c + ")" : "none", o = ["Hi Pawstel! I designed this in the 3D Studio:", "",
+    "Collar: " + s.collar + ", size " + s.size, "Name: " + (s.name || "no name") + (s.name ? " (" + s.letters.join(", ") + ")" : ""),
+    "Left shape: " + sh(s.L, s.Lc), "Right shape: " + sh(s.R, s.Rc)];
+  if (s.leash) o.push("Leash: " + s.collar + ", name on " + (s.place === "both" ? "collar and leash" : s.place));
+  if (s.harness) o.push("Step-in harness: " + s.collar);
+  if (s.holder) o.push("Poop bag holder: " + s.holderCol);
+  return o.concat("", "Total shown: AED " + p.total).join("\n");
+}
+/* shareable design link */
+const FIELDS = ["name", "mode", "collar", "size", "L", "Lc", "R", "Rc", "holderCol", "place", "light"], FLAGS = ["leash", "harness", "holder", "wet"];
+function designURL() { const q = new URLSearchParams(); FIELDS.forEach(k => q.set(k, state[k])); FLAGS.forEach(k => state[k] && q.set(k, 1)); if (state.mode === "custom") q.set("cols", state.letters.map(c => CYCLE.indexOf(c)).join("")); return location.href.split(/[?#]/)[0] + "?" + q; }
+(function restore() {
+  const q = new URLSearchParams(location.search), ok = { collar: GEAR.map(c => c[0]), size: SIZES, L: SHAPES, R: SHAPES, Lc: CYCLE, Rc: CYCLE, holderCol: HOLD.map(c => c[0]), place: ["collar", "leash", "both"], light: LIGHTS.map(l => l[0]), mode: CYCLE.concat("rainbow", "custom"), cam: CAMS.map(c => c[0]) };
+  Object.keys(ok).forEach(k => { if (q.has(k) && ok[k].includes(q.get(k))) state[k] = q.get(k); });
+  if (q.has("name")) state.name = clean(q.get("name")); FLAGS.forEach(k => { if (q.has(k)) state[k] = q.get(k) === "1"; });
+  if (state.mode === "custom") state.letters = (q.get("cols") || "").split("").map(i => CYCLE[i]);
+  paint();
+})();
+
+/* UI */
+const svgCache = {};
+function shapeSVG(id) {
+  if (!id) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>';
+  if (svgCache[id]) return svgCache[id];
+  const g = GLYPHS[id], all = id === "paw" ? [g[0]].concat(pawPads(g[0])) : g;
+  return svgCache[id] = '<svg viewBox="-.62 -.62 1.24 1.24"><path fill="currentColor" fill-rule="evenodd" d="' + all.map(r => "M" + r.map(p => p[0].toFixed(3) + " " + (-p[1]).toFixed(3)).join("L") + "Z").join("") + '"/></svg>';
+}
+const synced = [];
+function group(id, items, get, set) {   // items: [value, html, label]
+  const host = $(id);
+  items.forEach(([v, html, label, style]) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = html; if (label) { b.setAttribute("aria-label", label); b.title = label; } if (style) b.style.background = style;
+    if (v === "rainbow") b.className = "rain"; b.onclick = () => { set(v); emit(); }; host.append(b); synced.push(() => b.setAttribute("aria-pressed", get() === v)); });
+}
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : "None", tile = c => [c[0], '<i style="background:' + c[1] + '"></i>' + c[0]];
+group("gear", GEAR.map(tile), () => state.collar, v => state.collar = v);
+group("holderCols", HOLD.map(tile), () => state.holderCol, v => state.holderCol = v);
+group("charmCols", CHARM.map(c => [c[0], "", c[0], c[1]]).concat([["rainbow", "", "Rainbow"]]), () => state.mode, v => { state.mode = v; paint(); if (v !== "rainbow" && v !== "custom") { if (state.R) state.Rc = state.Rc; } });
+group("shL", SHAPES.map(s => [s, shapeSVG(s), cap(s)]), () => state.L, v => state.L = v);
+group("shR", SHAPES.map(s => [s, shapeSVG(s), cap(s)]), () => state.R, v => state.R = v);
+group("sizes", SIZES.map(s => [s, s]), () => state.size, v => state.size = v);
+group("place", [["collar", "Name on collar"], ["leash", "On leash"], ["both", "Both"]], () => state.place, v => state.place = v);
+group("lights", LIGHTS, () => state.light, v => state.light = v);
+group("surface", [[false, "Dry Matte"], [true, "Waterproof Droplets"]], () => state.wet, v => state.wet = v);
+group("cams", CAMS, () => state.cam, v => { state.cam = v; state.camTick = (state.camTick || 0) + 1; });
+LOOKS.forEach(l => { const b = document.createElement("button"); b.type = "button"; b.className = "look"; b.innerHTML = '<i style="background:linear-gradient(90deg,' + HEX[l.collar] + " 50%," + HEX[l.col] + ' 50%)"></i>' + l.name;
+  b.onclick = () => { Object.assign(state, { name: l.name, collar: l.collar, mode: l.col, L: l.L, R: l.R, Rc: l.rc }); paint(); $("name").value = l.name; emit(); };
+  $("looks").append(b); synced.push(() => b.setAttribute("aria-pressed", state.name === l.name && state.collar === l.collar && state.mode === l.col)); });
+[["aLeash", "leash"], ["aHarness", "harness"], ["aHolder", "holder"]].forEach(([id, k]) => { $(id).onclick = () => { state[k] = !state[k]; if (!state.leash) state.place = "collar"; emit(); }; synced.push(() => $(id).setAttribute("aria-checked", state[k])); });
+$("name").value = state.name;
+$("name").oninput = e => { const v = clean(e.target.value); state.name = v; if (e.target.value !== v && !e.isComposing) e.target.value = v; paint(); emit(); };
+$("dotL").onclick = () => cycle("L"); $("dotR").onclick = () => cycle("R");
+$("spin").onclick = () => { state.spin = !state.spin; emit(); };
+$("reset").onclick = () => { state.cam = "hero"; state.spin = false; state.camTick = (state.camTick || 0) + 1; emit(); };
+let toastT; function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2200); }
+$("link").onclick = async () => { const u = designURL(); try { await navigator.clipboard.writeText(u); toast("Design link copied"); } catch (e) { window.prompt("Copy your design link", u); } };
+$("shot").onclick = () => { const u = PW.snapshot && PW.snapshot(); if (!u) return toast("The picture needs the 3D view"); const a = document.createElement("a"); a.href = u; a.download = "pawstel-" + (state.name || "collar").toLowerCase() + ".png"; a.click(); toast("Picture saved"); };
+$("logo").src = window.PAWSTEL_LOGO;
+function render() {
+  synced.forEach(f => f());
+  $("count").textContent = state.name.length + " of " + MAX;
+  $("charmLbl").textContent = state.mode === "custom" ? "Mixed" : cap(state.mode); $("sizeLbl").textContent = state.size === "XS" ? "Also fits cats" : "";
+  $("beads").replaceChildren(...seq().map(c => { const b = document.createElement("button"); b.type = "button"; b.className = "bead"; b.style.background = HEX[c.col]; b.setAttribute("aria-label", c.id + ", " + c.col + ". Change colour"); c.id.length > 1 ? b.innerHTML = shapeSVG(c.id) : b.textContent = c.id; b.onclick = () => cycle(c.key); return b; }));
+  [["dotL", "L"], ["dotR", "R"]].forEach(([id, k]) => { $(id).style.background = HEX[state[k + "c"]]; $(id).disabled = !state[k]; });
+  $("placeBox").hidden = !state.leash; $("holderBox").hidden = !state.holder; $("spin").setAttribute("aria-pressed", state.spin);
+  const p = price(); $("total").textContent = "AED " + p.total;
+  $("lines").innerHTML = p.lines.map(l => "<span>" + l[0] + "</span><span>AED " + l[1] + "</span>").join("") + (p.save ? '<span class="save">Bundle saving, already included</span><span class="save">AED ' + p.save + "</span>" : "");
+  $("order").href = "https://wa.me/971543444881?text=" + encodeURIComponent(describe());
+}
+function emit() { render(); subs.forEach(f => f(state)); }
+window.PW = { state, subs, seq, cycle, emit, GLYPHS, pawPads, HEX, HOLD_HEX, price };
+render();
+window.studioFail = m => { $("loadmsg").previousElementSibling.textContent = "The 3D view is unavailable"; $("loadmsg").textContent = m; };
+</script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+/* 2) LIVE 3D STUDIO (Three.js r160). Collar units: strap width W = 0.5 at size M. Floor is y = 0, name faces +z. */
+import * as THREE from "three";
+const { state: S, GLYPHS, pawPads, HEX, HOLD_HEX } = PW, V3 = THREE.Vector3, PI = Math.PI, TAU = PI * 2;
+PW.started = true;
+const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp, sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const stage = document.getElementById("stage"), canvas = document.getElementById("gl"), loadEl = document.getElementById("load");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- contact-hardening shadows: PCFSoft map, but the blur widens with the distance to the caster, like a real softbox ---------- */
+THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace("float getShadow(", `
+  float getShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+    shadowCoord.xyz /= shadowCoord.w; shadowCoord.z += shadowBias;
+    if ( shadowCoord.x < 0.0 || shadowCoord.x > 1.0 || shadowCoord.y < 0.0 || shadowCoord.y > 1.0 || shadowCoord.z > 1.0 ) return 1.0;
+    float phi = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) * 6.2831853;
+    float search = min( shadowRadius * 0.10, 0.035 ), blk = 0.0, cnt = 0.0;
+    for ( int i = 0; i < 16; i ++ ) {
+      float r = sqrt( ( float( i ) + 0.5 ) / 16.0 ) * search, a = float( i ) * 2.3999632 + phi;
+      float d = unpackRGBAToDepth( texture2D( shadowMap, shadowCoord.xy + r * vec2( cos( a ), sin( a ) ) ) );
+      if ( d < shadowCoord.z - r * 0.22 ) { blk += d; cnt += 1.0; }
+    }
+    if ( cnt < 0.5 ) {
+      float s = texture2DCompare( shadowMap, shadowCoord.xy, shadowCoord.z );
+      for ( int i = 0; i < 4; i ++ ) { float a = float( i ) * 1.5707963 + phi; s += texture2DCompare( shadowMap, shadowCoord.xy + 1.6 / shadowMapSize.x * vec2( cos( a ), sin( a ) ), shadowCoord.z ); }
+      return s / 5.0;
+    }
+    float pen = clamp( ( shadowCoord.z - blk / cnt ) * shadowRadius, 1.6 / shadowMapSize.x, 0.045 ), lit = 0.0;
+    for ( int i = 0; i < 32; i ++ ) {
+      float r = sqrt( ( float( i ) + 0.5 ) / 32.0 ) * pen, a = float( i ) * 2.3999632 + phi;
+      lit += texture2DCompare( shadowMap, shadowCoord.xy + r * vec2( cos( a ), sin( a ) ), shadowCoord.z - r * 0.22 );
+    }
+    return lit / 32.0;
+  }
+  float getShadowHard(`);
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); }
+catch (e) { studioFail("WebGL is switched off in this browser. You can still design and order here."); }
+if (renderer) start();
+
+function start() {
+  const gl = renderer.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  const software = /swiftshader|llvmpipe|software|basic render/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "");
+  let dpr = software ? 1 : Math.min(devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const EXPOSURE = 1.08; renderer.toneMappingExposure = EXPOSURE;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+  const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 0.1, 80);
+  const table = new THREE.Group(); scene.add(table);          // the turntable: the product turns, the studio stays put
+
+  /* ---------- colour calibration: solve ACES backwards, so a lit surface lands on its swatch colour ---------- */
+  const LIT = 1.5;                                           // average light reaching a camera-facing surface in the studio
+  const inv = a => new THREE.Matrix3().set(...a).invert();
+  const inIn = inv([.59719, .35458, .04823, .076, .90834, .01566, .0284, .13383, .83777]), inOut = inv([1.60475, -.53108, -.07367, -.10208, 1.10813, -.00605, -.00327, -.07276, 1.07602]);
+  function albedo(hex, lit) {
+    const c = new THREE.Color(hex), v = new V3(c.r, c.g, c.b).applyMatrix3(inOut);
+    ["x", "y", "z"].forEach(k => { const y = clamp(v[k], .001, .97), a = 1 - .983729 * y, b = .0245786 - .432951 * y, q = -.000090537 - .238081 * y; v[k] = (-b + Math.sqrt(b * b - 4 * a * q)) / (2 * a); });
+    v.applyMatrix3(inIn).multiplyScalar(.6 / EXPOSURE / (lit || LIT));
+    return new THREE.Color(clamp(v.x, .004, .96), clamp(v.y, .004, .96), clamp(v.z, .004, .96));
+  }
+
+  /* ---------- procedural textures ---------- */
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  function blurWrap(a, w, h, r) {                              // tileable box blur
+    const t = new Float32Array(a.length), n = 2 * r + 1;
+    for (let y = 0; y < h; y++) { let s = 0; for (let k = -r; k <= r; k++) s += a[y * w + (k + w) % w]; for (let x = 0; x < w; x++) { t[y * w + x] = s / n; s += a[y * w + (x + r + 1) % w] - a[y * w + (x - r + w) % w]; } }
+    for (let x = 0; x < w; x++) { let s = 0; for (let k = -r; k <= r; k++) s += t[((k + h) % h) * w + x]; for (let y = 0; y < h; y++) { a[y * w + x] = s / n; s += t[((y + r + 1) % h) * w + x] - t[((y - r + h) % h) * w + x]; } }
+    return a;
+  }
+  const norm01 = a => { let m = 1e9, M = -1e9; for (const v of a) { if (v < m) m = v; if (v > M) M = v; } for (let i = 0; i < a.length; i++) a[i] = (a[i] - m) / (M - m); return a; };
+  const noise = (n, r) => { const a = new Float32Array(n * n); for (let i = 0; i < a.length; i++) a[i] = rnd(); return norm01(blurWrap(blurWrap(a, n, n, r), n, n, r)); };
+  function tex(w, h, px, o) { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"), d = x.createImageData(w, h); for (let i = 0; i < w * h; i++) { const p = px(i % w, (i / w) | 0, i); d.data[i * 4] = p[0]; d.data[i * 4 + 1] = p[1]; d.data[i * 4 + 2] = p[2]; d.data[i * 4 + 3] = 255; } x.putImageData(d, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.anisotropy = ANISO; if (!o || !o.clampEdge) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+  const normalTex = (a, w, h, k, o) => tex(w, h, (x, y) => { const dx = (a[y * w + (x + 1) % w] - a[y * w + (x - 1 + w) % w]) * k, dy = (a[((y + 1) % h) * w + x] - a[((y - 1 + h) % h) * w + x]) * k, l = Math.hypot(dx, dy, 1); return [(-dx / l * .5 + .5) * 255, (dy / l * .5 + .5) * 255, (1 / l * .5 + .5) * 255]; }, o);
+  const N = 512, fine = noise(N, 1), mid = noise(N, 4), grain = fine.map((v, i) => v * .8 + mid[i] * .2);
+  const grainN = normalTex(grain, N, N, 3.2); grainN.repeat.set(2.1, 2.1);
+  const rough = noise(256, 9), roughT = tex(256, 256, (x, y, i) => { const v = 255 * (.58 + .16 * rough[i]); return [255, v, 0]; }); roughT.repeat.set(.55, .55);
+  const br = new Float32Array(N * N); for (let y = 0; y < N; y++) { let v = rnd(); for (let x = 0; x < N; x++) { if (rnd() < .012) v = rnd(); br[y * N + x] = v; } }
+  const brushN = normalTex(blurWrap(br, N, N, 1), N, N, 1.1); brushN.repeat.set(1.6, 1.6);
+
+  /* ---------- materials ---------- */
+  const sheenOf = c => c.clone().lerp(new THREE.Color(1, 1, 1), .35);
+  const sil = (hex, o) => { const c = albedo(hex); return new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: 1, roughnessMap: roughT, metalness: 0, normalMap: grainN, normalScale: new THREE.Vector2(.09, .09), sheen: .28, sheenRoughness: .85, sheenColor: sheenOf(c), clearcoat: 0, specularIntensity: .55, vertexColors: true }, o)); };
+  const strapMat = sil(HEX[S.collar]), bodyMat = sil(HEX[S.collar]), holderMat = sil(HOLD_HEX[S.holderCol]);
+  const logoMat = sil(HEX[S.collar], { roughnessMap: null, roughness: .68, vertexColors: false });
+  const threadMat = new THREE.MeshStandardMaterial({ roughness: .9 }), holeMat = new THREE.MeshStandardMaterial({ roughness: 1 });
+  const charmMats = Object.fromEntries(Object.keys(HEX).map(k => [k, sil(k === "Cream White" ? "#F6EBD6" : HEX[k])]));
+  const metal = new THREE.MeshPhysicalMaterial({ color: 0x9a9791, metalness: 1, roughness: .36, normalMap: brushN, normalScale: new THREE.Vector2(.22, .22) });
+  const groove = new THREE.MeshStandardMaterial({ color: 0x17140f, roughness: .8, metalness: .4 });
+  const tints = [];                                            // eased recolouring
+  const tint = (mat, col, now) => { let t = tints.find(q => q.mat === mat); if (!t) tints.push(t = { mat, to: new THREE.Color() }); t.to.copy(col); if (now) { mat.color.copy(col); if (mat.sheenColor) mat.sheenColor.copy(sheenOf(col)); } dirty = true; };
+  function setGear(hex, now) { const c = albedo(hex); tint(strapMat, c, now); tint(bodyMat, c, now); tint(logoMat, c, now); tint(threadMat, c.clone().multiplyScalar(.5), now); }
+  function setHolder(hex, now) { const c = albedo(hex); tint(holderMat, c, now); tint(holeMat, c.clone().multiplyScalar(.10), now); }
+
+  /* ---------- geometry toolkit ---------- */
+  const mk = () => ({ p: [], n: [], c: [], uv: [], i: [] });
+  function geo(b, ownUV) {
+    const g = new THREE.BufferGeometry(); let k = b.p.length / 3; const P = b.p, I = b.i, M = b.n;
+    for (let t = 0; t < I.length; t += 3) {                    // every triangle faces the way its normals do
+      const a = I[t] * 3, q = I[t + 1] * 3, r = I[t + 2] * 3, ux = P[q] - P[a], uy = P[q + 1] - P[a + 1], uz = P[q + 2] - P[a + 2], vx = P[r] - P[a], vy = P[r + 1] - P[a + 1], vz = P[r + 2] - P[a + 2];
+      const d = (uy * vz - uz * vy) * (M[a] + M[q] + M[r]) + (uz * vx - ux * vz) * (M[a + 1] + M[q + 1] + M[r + 1]) + (ux * vy - uy * vx) * (M[a + 2] + M[q + 2] + M[r + 2]);
+      if (d < 0) { const s = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = s; }
+    }
+    if (!ownUV) { b.uv = []; for (let j = 0; j < k; j++) b.uv.push(P[j * 3] + .9 * P[j * 3 + 2], P[j * 3 + 1] + .45 * P[j * 3 + 2]); }
+    const col = new Float32Array(k * 3); for (let j = 0; j < k; j++) col[j * 3] = col[j * 3 + 1] = col[j * 3 + 2] = b.c[j] === undefined ? 1 : b.c[j];
+    g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(M, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(b.uv, 2)); g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.setIndex(I); return g;
+  }
+  function refine(b, max) {                                    // split long edges along x so flat faces can bend smoothly
+    for (let pass = 0; pass < 7; pass++) {
+      const mids = new Map(), out = []; let any = false;
+      const midOf = (u, v) => { if (Math.abs(b.p[u * 3] - b.p[v * 3]) <= max) return -1; const key = u < v ? u * 1e6 + v : v * 1e6 + u; if (mids.has(key)) return mids.get(key);
+        const k = b.p.length / 3; for (let j = 0; j < 3; j++) b.p.push((b.p[u * 3 + j] + b.p[v * 3 + j]) / 2);
+        let x = b.n[u * 3] + b.n[v * 3], y = b.n[u * 3 + 1] + b.n[v * 3 + 1], z = b.n[u * 3 + 2] + b.n[v * 3 + 2]; const l = Math.hypot(x, y, z) || 1; b.n.push(x / l, y / l, z / l); b.c[k] = ((b.c[u] ?? 1) + (b.c[v] ?? 1)) / 2; mids.set(key, k); any = true; return k; };
+      for (let t = 0; t < b.i.length; t += 3) {
+        const A = b.i[t], B = b.i[t + 1], C = b.i[t + 2], ab = midOf(A, B), bc = midOf(B, C), ca = midOf(C, A), n = (ab >= 0) + (bc >= 0) + (ca >= 0);
+        if (!n) out.push(A, B, C); else if (n === 3) out.push(A, ab, ca, ab, B, bc, ca, bc, C, ab, bc, ca);
+        else { let v = [A, B, C], m = [ab, bc, ca]; while (n === 1 ? m[0] < 0 : m[2] >= 0) { v = [v[1], v[2], v[0]]; m = [m[1], m[2], m[0]]; }
+          if (n === 1) out.push(v[0], m[0], v[2], m[0], v[1], v[2]); else out.push(m[0], v[1], m[1], v[0], m[0], m[1], v[0], m[1], v[2]); }
+      }
+      b.i = out; if (!any) break;
+    }
+    return b;
+  }
+  const area = r => { let a = 0; r.forEach((p, i) => { const q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; }); return a / 2; };
+  const wind = (r, ccw) => (area(r) > 0) === ccw ? r : r.slice().reverse();
+  function smoothRing(r, n) {                                  // de-noise a traced outline, then resample it on a spline
+    let q = r; for (let k = 0; k < 2; k++) q = q.map((p, i) => { const a = q[(i - 1 + q.length) % q.length], b = q[(i + 1) % q.length]; return [(a[0] + 2 * p[0] + b[0]) / 4, (a[1] + 2 * p[1] + b[1]) / 4]; });
+    const c = new THREE.CatmullRomCurve3(q.map(p => new V3(p[0], p[1], 0)), true, "centripetal"), out = [];
+    c.arcLengthDivisions = 600; for (let i = 0; i < n; i++) { const v = c.getPointAt(i / n); out.push([v.x, v.y]); } return out;
+  }
+  function rpoly(pts, k, step) {                               // rounded polygon: [x, y, radius] * k, long sides subdivided
+    const out = [], n = pts.length, st = step || .05;
+    const near = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, r = Math.min(p[2], l * .5); return [p[0] + (q[0] - p[0]) * r / l, p[1] + (q[1] - p[1]) * r / l]; };
+    for (let i = 0; i < n; i++) {
+      const p = pts[i], a = near(p, pts[(i + n - 1) % n]), b = near(p, pts[(i + 1) % n]), c = near(pts[(i + 1) % n], p);
+      for (let j = 0; j <= 8; j++) { const t = j / 8, u = 1 - t, m = .45; const c1 = [lerp(p[0], a[0], m), lerp(p[1], a[1], m)], c2 = [lerp(p[0], b[0], m), lerp(p[1], b[1], m)]; out.push([0, 1].map(d => (u * u * u * a[d] + 3 * u * u * t * c1[d] + 3 * u * t * t * c2[d] + t * t * t * b[d]) * k)); }
+      const l = Math.hypot(c[0] - b[0], c[1] - b[1]) * k, m = Math.floor(l / st); for (let j = 1; j <= m; j++) out.push([lerp(b[0], c[0], j / (m + 1)) * k, lerp(b[1], c[1], j / (m + 1)) * k]);
+    }
+    return out.filter((p, i) => { const q = out[(i + 1) % out.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-5; });
+  }
+  const oval = (x, y, rx, ry, n, rot) => Array.from({ length: n || 40 }, (_, i) => { const a = i / (n || 40) * TAU, u = rx * Math.cos(a), v = ry * Math.sin(a), c = Math.cos(rot || 0), s = Math.sin(rot || 0); return [x + u * c - v * s, y + u * s + v * c]; });
+  function unionRing(cs, n, sm) {                              // outer edge of overlapping circles
+    let rho = Array.from({ length: n }, (_, i) => { const a = i / n * TAU, dx = Math.cos(a), dy = Math.sin(a); let m = 0; cs.forEach(q => { const b = dx * q[0] + dy * q[1], d = b * b - (q[0] * q[0] + q[1] * q[1] - q[2] * q[2]); if (d >= 0) m = Math.max(m, b + Math.sqrt(d)); }); return m; });
+    for (let k = 0; k < sm; k++) rho = rho.map((r, i) => (rho[(i + n - 1) % n] + 2 * r + rho[(i + 1) % n]) / 4);
+    return rho.map((r, i) => [r * Math.cos(i / n * TAU), r * Math.sin(i / n * TAU)]);
+  }
+  function hull2(x1, r1, x2, r2, n) {                          // teardrop: the hull of two circles on the x axis
+    const a = Math.acos((r1 - r2) / (x2 - x1)), out = []; for (let i = 0; i <= n; i++) { const t = lerp(-a, a, i / n); out.push([x2 + r2 * Math.cos(t), r2 * Math.sin(t)]); }
+    for (let i = 0; i <= n; i++) { const t = lerp(a, TAU - a, i / n); out.push([x1 + r1 * Math.cos(t), r1 * Math.sin(t)]); } return out;
+  }
+  /* Moulded solid: outline + holes, height h, quarter-round edges. holes: { r, d (depth, blind) , b (bevel) } */
+  function mould(outer, holes, h, o) {
+    o = Object.assign({ bs: .03, bt: .03, bb: .008, seg: 7, low: .66, hole: .5 }, o);
+    const b = mk(), top = [], bot = [];
+    const ring = (r, bs, bt, z0, bb, ao) => {
+      const n = r.length, nx = [], ny = [], base = b.p.length / 3, prof = [];
+      for (let i = 0; i < n; i++) { const p = r[(i - 1 + n) % n], q = r[(i + 1) % n], tx = q[0] - p[0], ty = q[1] - p[1], l = Math.hypot(tx, ty) || 1; nx.push(ty / l); ny.push(-tx / l); }
+      if (bb) for (let s = 0; s <= 3; s++) { const a = -PI / 2 + s / 3 * PI / 2; prof.push([-bb * (1 - Math.cos(a)), z0 + bb * (1 + Math.sin(a)), Math.cos(a), Math.sin(a)]); } else prof.push([0, z0, 1, 0]);
+      prof.push([0, lerp(z0 + (bb || 0), h - bt, .5), 1, 0]);
+      for (let s = 0; s <= o.seg; s++) { const a = s / o.seg * PI / 2; prof.push([-bs * (1 - Math.cos(a)), h - bt + bt * Math.sin(a), Math.cos(a) / bs, Math.sin(a) / bt]); }
+      prof.forEach(q => { const l = Math.hypot(q[2], q[3]), wr = q[2] / l, wz = q[3] / l, sh = lerp(ao, 1, sstep(z0, z0 + (h - z0) * .8, q[1])); for (let i = 0; i < n; i++) { b.p.push(r[i][0] + nx[i] * q[0], r[i][1] + ny[i] * q[0], q[1]); b.n.push(nx[i] * wr, ny[i] * wr, wz); b.c.push(sh); } });
+      for (let k = 0; k < prof.length - 1; k++) for (let i = 0; i < n; i++) { const j = (i + 1) % n, A = base + k * n, B = A + n; b.i.push(A + i, A + j, B + i, A + j, B + j, B + i); }
+      top.push(r.map((p, i) => [p[0] - nx[i] * bs, p[1] - ny[i] * bs])); return r.map((p, i) => [p[0] - nx[i] * (bb || 0), p[1] - ny[i] * (bb || 0)]);
+    };
+    const cap = (rs, z, nz, ao) => { const v = rs.map(r => r.map(p => new THREE.Vector2(p[0], p[1]))), f = THREE.ShapeUtils.triangulateShape(v[0], v.slice(1)), base = b.p.length / 3; rs.forEach(r => r.forEach(p => { b.p.push(p[0], p[1], z); b.n.push(0, 0, nz); b.c.push(ao); })); f.forEach(t => b.i.push(base + t[0], base + t[1], base + t[2])); };
+    bot.push(ring(wind(outer, true), o.bs, o.bt, 0, o.bb, o.low));
+    (holes || []).forEach(q => { const r = wind(q.r, false), e = q.b || Math.min(o.bs, .02); if (q.d) { ring(r, e, e, h - q.d, 0, o.hole + .12); cap([wind(q.r, true)], h - q.d, 1, .84); } else bot.push(ring(r, e, e, 0, .004, o.hole)); });
+    cap(top, h, 1, 1); cap(bot, 0, -1, o.low); return b;
+  }
+  /* Coated strap: rounded-rectangle section swept through frames { p, w (width dir), n (thickness dir) } */
+  function strapSolid(F, w, t, closed, ao) {
+    const r = t * .46, sec = [], b = mk(), m = F.length;
+    [[1, -1, -PI / 2], [1, 1, 0], [-1, 1, PI / 2], [-1, -1, PI]].forEach(([sx, sz, a0]) => { for (let i = 0; i <= 5; i++) { const a = a0 + i / 5 * PI / 2; sec.push([sx * (w / 2 - r) + r * Math.cos(a), sz * (t / 2 - r) + r * Math.sin(a), Math.cos(a), Math.sin(a)]); } });
+    const k = sec.length; let len = 0;
+    F.forEach((f, i) => { if (i) len += f.p.distanceTo(F[i - 1].p); sec.forEach(q => { for (const d of ["x", "y", "z"]) { b.p.push(f.p[d] + f.w[d] * q[0] + f.n[d] * q[1]); b.n.push(f.w[d] * q[2] + f.n[d] * q[3]); } b.uv.push(len, q[0] + q[1]); b.c.push(ao ? ao(f, q[0], q[3], i / (m - 1)) : 1); }); });
+    for (let i = 0; i < (closed ? m : m - 1); i++) for (let j = 0; j < k; j++) { const a = i * k + j, c = i * k + (j + 1) % k, d = ((i + 1) % m) * k; b.i.push(a, c, d + j, c, d + (j + 1) % k, d + j); }
+    if (!closed) [0, m - 1].forEach((i, e) => { const base = b.p.length / 3, f = F[i], T = new V3().crossVectors(f.w, f.n), s = Math.sign(T.dot(F[e ? m - 1 : 1].p.clone().sub(F[e ? m - 2 : 0].p))) * (e ? 1 : -1); for (let j = 0; j < k; j++) { b.p.push(...b.p.slice((i * k + j) * 3, (i * k + j) * 3 + 3)); b.n.push(T.x * s, T.y * s, T.z * s); b.uv.push(sec[j][0], sec[j][1]); b.c.push(.9); } for (let j = 1; j < k - 1; j++) b.i.push(base, base + j, base + j + 1); });
+    return b;
+  }
+  function thin(P, max, ang) { const out = [P[0]]; let last = null; for (let i = 1; i < P.length; i++) { const a = out[out.length - 1], d = P[i].clone().sub(a), l = d.length(); if (l < 1e-5) continue; d.divideScalar(l); if (i === P.length - 1 || l > max || (last && last.angleTo(d) > ang && l > .003)) { out.push(P[i]); last = d; } } return out; }
+  /* strap standing on edge along a plan curve [x, z]; its width is vertical */
+  function edgeFrames(pts, closed, max) {
+    const c = new THREE.CatmullRomCurve3(pts.map(p => new V3(p[0], 0, p[1])), !!closed, "centripetal"); let P = thin(c.getPoints(pts.length * 26), max || .05, .07); if (closed) P.pop();
+    const m = P.length, Y = new V3(0, 1, 0);
+    return P.map((p, i) => { const a = P[closed ? (i - 1 + m) % m : Math.max(0, i - 1)], b = P[closed ? (i + 1) % m : Math.min(m - 1, i + 1)], t = b.clone().sub(a).normalize(); return { p, w: Y, n: new V3(-t.z, 0, t.x), t }; });
+  }
+  /* strap lying flat on the table along [x, z, height] */
+  function flatFrames(pts, closed) {
+    const c = new THREE.CatmullRomCurve3(pts.map(p => new V3(p[0], p[2] || .03, p[1])), !!closed, "centripetal"), P = thin(c.getPoints(pts.length * 20), .07, .06), m = P.length, Y = new V3(0, 1, 0);
+    return P.map((p, i) => { const t = P[Math.min(m - 1, i + 1)].clone().sub(P[Math.max(0, i - 1)]).normalize(), w = new V3().crossVectors(Y, t).normalize(); return { p, w, n: new V3().crossVectors(t, w), t }; });
+  }
+  const mesh = (g, m, parent, cast) => { const o = new THREE.Mesh(g, m); o.castShadow = cast !== false; o.receiveShadow = true; if (parent) parent.add(o); return o; };
+  const wipe = g => { g.traverse(o => { if (o.geometry && !o.userData.keep) o.geometry.dispose(); }); g.clear(); };
+
+  /* ---------- the collar's plan curve: a true circle at the front and sides, a flat chord behind the rigid buckle ---------- */
+  function ringPath(R, flat) {
+    const n = 2400, thB = Math.asin(flat / R), d = R * Math.cos(thB); let P = [];
+    for (let i = 0; i < n; i++) { const th = -PI + i / n * TAU, off = PI - Math.abs(th), r = off < thB ? d / Math.cos(off) : R; P.push([r * Math.sin(th), r * Math.cos(th), Math.abs(off - thB)]); }
+    const hw = Math.round(.14 / (TAU * R / n)); let Q = P.map(p => p.slice(0, 2));
+    for (let k = 0; k < 2; k++) { const q = []; let sx = 0, sz = 0; for (let j = -hw; j <= hw; j++) { sx += Q[(j + n) % n][0]; sz += Q[(j + n) % n][1]; } for (let i = 0; i < n; i++) { q.push([sx / (2 * hw + 1), sz / (2 * hw + 1)]); const a = Q[(i + hw + 1) % n], b = Q[(i - hw + n) % n]; sx += a[0] - b[0]; sz += a[1] - b[1]; } Q = q; }
+    Q = Q.map((q, i) => { const w = 1 - sstep(.3, .5, P[i][2]); return [lerp(P[i][0], q[0], w), lerp(P[i][1], q[1], w)]; });
+    const acc = [0]; for (let i = 1; i <= n; i++) acc.push(acc[i - 1] + Math.hypot(Q[i % n][0] - Q[i - 1][0], Q[i % n][1] - Q[i - 1][1]));
+    const L = acc[n], M = 2400, T = []; let j = 0;
+    for (let i = 0; i < M; i++) { const s = i / M * L; while (acc[j + 1] < s) j++; const u = (s - acc[j]) / (acc[j + 1] - acc[j]), a = Q[j], b = Q[(j + 1) % n]; T.push([lerp(a[0], b[0], u), lerp(a[1], b[1], u)]); }
+    const at = s => { let f = ((s / L + .5) % 1 + 1) % 1 * M, i = Math.floor(f) % M, u = f - Math.floor(f), a = T[i], b = T[(i + 1) % M], p = T[(i - 3 + M) % M], q = T[(i + 4) % M], tx = q[0] - p[0], tz = q[1] - p[1], l = Math.hypot(tx, tz); return { x: lerp(a[0], b[0], u), z: lerp(a[1], b[1], u), tx: tx / l, tz: tz / l, nx: -tz / l, nz: tx / l }; };
+    return { L, at };
+  }
+  function bend(g, path, s0) {                                 // flat (x along, y across, z out) -> around the collar
+    const p = g.attributes.position, n = g.attributes.normal;
+    for (let i = 0; i < p.count; i++) { const f = path.at(s0 + p.getX(i)), z = p.getZ(i), nx = n.getX(i), nz = n.getZ(i); p.setX(i, f.x + f.nx * z); p.setZ(i, f.z + f.nz * z); n.setX(i, f.tx * nx + f.nx * nz); n.setZ(i, f.tz * nx + f.nz * nz); }
+    g.computeBoundingSphere(); return g;
+  }
+  const poseOn = (o, path, s, z, y) => { const f = path.at(s); o.position.set(f.x + f.nx * z, y || 0, f.z + f.nz * z); o.rotation.y = Math.atan2(f.nx, f.nz); return o; };
+
+  /* ---------- recessed Pawstel mark: relief + edge shading from the official logo ---------- */
+  const LOGO = { w: 1.18, h: .46, ready: false };
+  const logoLoaded = new Promise(done => { const img = new Image(); img.onerror = done; img.onload = () => {
+    const w = 1536, h = 600, c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d", { willReadFrequently: true }), lw = w * .88, lh = lw * img.naturalHeight / img.naturalWidth;
+    x.imageSmoothingQuality = "high"; x.drawImage(img, (w - lw) / 2, (h - lh) / 2, lw, lh);
+    const d = x.getImageData(0, 0, w, h).data, m = new Float32Array(w * h); for (let i = 0; i < m.length; i++) m[i] = sstep(168, 226, Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2])) * d[i * 4 + 3] / 255;
+    const soft = blurWrap(blurWrap(m.slice(), w, h, 2), w, h, 2), wide = blurWrap(blurWrap(m.slice(), w, h, 7), w, h, 7);
+    const H = soft.map((v, i) => -v * 1.0 + grain[((i / w | 0) % N) * N + (i % w) % N] * .035);
+    logoMat.normalMap = normalTex(H, w, h, 5.5, { clampEdge: true }); logoMat.normalScale.set(1, 1);
+    const t = tex(w, h, (px, py, i) => { const v = 255 * (1 - soft[i] * (.13 + .30 * (1 - wide[i]))); return [v, v, v]; }, { clampEdge: true }); t.colorSpace = THREE.SRGBColorSpace; logoMat.map = t; logoMat.needsUpdate = true; LOGO.ready = true; done();
+  }; img.src = window.PAWSTEL_LOGO; });
+
+  /* soft contact shade used under rivets */
+  const ringAO = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(30,22,48,.42)"); g.addColorStop(.62, "rgba(30,22,48,.42)"); g.addColorStop(.7, "rgba(30,22,48,.10)"); g.addColorStop(.9, "rgba(30,22,48,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  const aoMat = map => new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false });
+  const ringAOMat = aoMat(ringAO);
+
+  /* ---------- CLASSIC COLLAR. x, y, z below are multiples of the strap width, read off the lilac close-up and the size line-up. ---------- */
+  const SCALE = { XS: .86, S: .93, M: 1, L: 1.07, XL: 1.14 }, WIDE = { XS: .73, S: .79, M: 1, L: 1.12, XL: 1.15 };
+  const collar = new THREE.Group(), gear = new THREE.Group(), charmGroup = new THREE.Group(), dropGroup = new THREE.Group(); table.add(collar); collar.add(gear, charmGroup, dropGroup);
+  let C = null;                                                // current collar metrics
+  function rivet(path, W, s, z) {
+    const R = .205 * W, H = .06 * W, prof = [[0, H]]; for (let i = 1; i <= 7; i++) { const u = i / 7 * .84; prof.push([R * u, H * (1 - .22 * u * u)]); } const e = prof[prof.length - 1]; for (let i = 1; i <= 5; i++) { const a = i / 5 * PI / 2; prof.push([e[0] + (R - e[0]) * Math.sin(a), e[1] * Math.cos(a)]); } prof.push([R, -.05 * W]);
+    const g = new THREE.LatheGeometry(prof.reverse().map(p => new THREE.Vector2(p[0], p[1])), 40); g.rotateX(PI / 2); g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(1), 3)); { const u = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, p.getX(i) + p.getZ(i), p.getY(i) + p.getZ(i)); }
+    poseOn(mesh(g, bodyMat, gear), path, s, z);
+    const d = mesh(bend(new THREE.PlaneGeometry(R * 3, R * 3, 10, 1), path, s), ringAOMat, gear, false); void d; { const p = d.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const f = path.at(s + (i % 11 / 10 - .5) * R * 3); p.setX(i, f.x + f.nx * (z + .0015)); p.setZ(i, f.z + f.nz * (z + .0015)); } }
+  }
+  function buildCollar(size) {
+    wipe(gear);
+    const R = 1.5 * SCALE[size], W = .5 * WIDE[size], T = .115 * W + .004, path = ringPath(R, 1.33 * W + .24), H = path.L / 2, sT = -1.86 * R;
+    C = { size, R, W, T, path, H, sT, sD: H - 2.66 * W, rho: R + T / 2, zone: Math.min(-sT - .78 * W, H - 2.66 * W - 1.28 * W) - .03 };
+    const X = (s0, pts) => pts.map(p => [s0 + p[0] * W, p[1] * W]), h = T / W / 2 + .004;
+    /* one ribbon: tail loop in the slider -> outer layer -> over the male bar -> inner layer -> front -> over the D-ring -> round the female bar -> riveted end */
+    const B = -H, mid = (sT + B + 2 * W) / 2;
+    const pts = [].concat(
+      X(sT, [[.28, -.02], [.40, .03], [.43, .10], [.36, .19], [.18, .265], [0, .28], [-.18, .265], [-.38, .18], [-.55, .08], [-.75, .06], [-1.0, h], [-1.4, h]]),
+      [[lerp(mid, sT, .35), (h + .07) * W], [lerp(mid, B, .1), (h + .13) * W], [lerp(mid, B, .6), (h + .08) * W]],
+      X(B, [[2.05, h], [1.6, -.04], [1.35, -.12], [1.17, -.1], [1.11, .02], [1.08, .16], [1.0, .25], [.88, .285], [.76, .25], [.68, .16], [.65, .02], [.62, -.12], [.68, -.23], [.85, -.27], [1.3, -.27], [1.65, -.2], [2.05, -h]]),
+      [[mid, -h * W]],
+      X(sT, [[-1.5, -h], [-1.0, -h - .01], [-.6, -.14], [0, -.17], [.4, -.13], [.75, -.03], [1.05, 0], [1.4, 0]]), [[0, 0]],
+      X(H, [[-4.6, 0], [-3.9, .005], [-3.6, .03], [-3.23, h], [-2.95, .11], [-2.66, .2], [-2.38, .12], [-2.1, h], [-1.8, h], [-1.58, .09], [-1.42, .17], [-1.3, .235], [-1.18, .255], [-1.07, .23], [-1.005, .15], [-1.0, .04], [-1.05, -.05], [-1.2, -.09], [-1.5, -h - .01], [-1.9, -h], [-2.38, -h - .01], [-2.66, -h - .03], [-2.95, -h], [-3.23, -h], [-3.5, -h]]));
+    const F = edgeFrames(pts), tight = (a, c, r) => 1 - sstep(r * .6, r, Math.abs(a - c));
+    const ao = (f, y, nn) => { const s = f.p.x, z = f.p.z / W; let v = 1; const out = f.n.z * nn;
+      if (out > .2) v *= lerp(1, lerp(.42, 1, sstep(-.06, .24, z)), Math.max(tight(s, B + .87 * W, .42 * W), tight(s, sT, .62 * W)));    // roll sinks into the frame windows
+      if (out > .2) v *= lerp(1, lerp(.5, 1, sstep(.0, .2, z)), tight(s, H - 1.0 * W, .2 * W)); if (out < -.5) v *= .88; return v * lerp(.93, 1, sstep(-.5, -.1, y / W)); };
+    mesh(bend(geo(strapSolid(F, W, T, false, ao), true), path, 0), strapMat, gear);
+
+    const part = (b, s, z, mat) => { const g = geo(refine(b, .06)); g.translate(0, 0, z * W); return mesh(bend(g, path, s), mat || bodyMat, gear); };
+    const rim = { bs: .055 * W, bt: .06 * W, bb: .03 * W, low: .74, seg: 8 };
+    /* female: U-shaped arms around the strap loop, waisted latch windows, full-height mouth */
+    part(mould(rpoly([[.47, -.73, .05], [.47, .73, .05], [.06, .73, .12], [-.015, .40, .13], [-.50, .40, .16], [-.72, .73, .16], [-1.36, .73, .13], [-1.36, .525, .08], [-.94, .525, .07], [-.94, -.525, .07], [-1.36, -.525, .08], [-1.36, -.73, .13], [-.72, -.73, .16], [-.50, -.40, .16], [-.015, -.40, .13], [.06, -.73, .12]], W, .045), [], .45 * W, rim), H, -.09);
+    { const g = new THREE.CapsuleGeometry(.09 * W, 1.12 * W, 6, 16); g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(.6), 3)); poseOn(mesh(g, bodyMat, gear), path, H - 1.19 * W, .085 * W); }
+    /* male: prong tips in the windows, slotted frame with the strap roll showing */
+    [1, -1].forEach(k => part(mould(rpoly([[.12, .47 * k, .02], [.12, .705 * k, .02], [-.2, .705 * k, .12], [-.47, .645 * k, .1], [-.47, .55 * k, .06], [-.3, .48 * k, .08]], W, .05), [], .27 * W, { bs: .055 * W, bt: .075 * W, bb: .02 * W, low: .45, seg: 6 }), H, -.02));
+    part(mould(rpoly([[.2, -.6, .05], [.2, .6, .05], [-.62, .6, .1], [-.62, -.6, .1]], W, .06), [], .05 * W, { bs: .02 * W, bt: .02 * W, bb: .01 * W, low: .4 }), H, -.085).geometry.attributes.color.array.fill(.6);
+    part(mould(rpoly([[.485, -.73, .05], [1.35, -.73, .15], [1.35, .73, .15], [.485, .73, .05]], W, .045), [{ r: rpoly([[.625, -.525, .07], [1.125, -.525, .07], [1.125, .525, .07], [.625, .525, .07]], W, .045), b: .05 * W }], .42 * W, rim), H, -.055);
+    /* slider */
+    part(mould(rpoly([[-.71, -.69, .17], [.71, -.69, .17], [.71, .69, .17], [-.71, .69, .17]], W, .045), [{ r: rpoly([[-.5, -.525, .08], [.5, -.525, .08], [.5, .525, .08], [-.5, .525, .08]], W, .045), b: .05 * W }], .24 * W, Object.assign({}, rim, { bs: .07 * W, bt: .07 * W })), sT, .115);
+    rivet(path, W, H - 3.23 * W, (h + .004) * W + T / 2); rivet(path, W, H - 1.92 * W, (h + .004) * W + T / 2);
+    /* pressed mark */
+    if (LOGO.ready) { const g = new THREE.PlaneGeometry(LOGO.w * W, LOGO.h * W); g.translate(-.18 * W, 0, .3605 * W); mesh(bend(g, path, H), logoMat, gear, false); }
+    /* D-ring: straight bar trapped under the strap, round side lying back towards the name */
+    { const r = .088 * W, a = .735 * W - r, d = 1.16 * W - 2 * r, q = [[0, -a * .5], [0, 0], [0, a * .5], [.02, a * .93], [.10, a], [.35, a * .985], [.68, a * .8], [.91, a * .45], [1, 0], [.91, -a * .45], [.68, -a * .8], [.35, -a * .985], [.10, -a], [.02, -a * .93]];
+      const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q.map(p => new V3(-p[0] * d, p[1], .1 * W + p[0] * .1 * W)), true, "centripetal"), 110, r, 18, true);
+      const n = g.attributes.position.count, uv = g.attributes.uv, p = g.attributes.position; g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(n * 3).fill(1), 3)); for (let i = 0; i < n; i++) uv.setXY(i, p.getX(i) + p.getZ(i), p.getY(i) + p.getZ(i));
+      C.dring = mesh(bend(g, path, C.sD), bodyMat, gear); }
+  }
+
+  /* ---------- CHARMS: traced silhouettes, moulded edge, bent to the radius of the strap they sit on ---------- */
+  const CAP = .74, DEPTH = .195, flatCache = {}, charmCache = new Map();
+  function flatCharm(id) {
+    if (flatCache[id]) return flatCache[id];
+    const src = GLYPHS[id] || GLYPHS.O, k = CAP, rs = src.map((r, i) => smoothRing(r, i ? 56 : 176).map(p => [p[0] * k, p[1] * k]));
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; rs[0].forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, sh = r => r.map(p => [p[0] - cx, p[1] - cy]), rings = rs.map(sh);
+    const holes = rings.slice(1).map(r => ({ r, b: .022 })); if (id === "paw") pawPads(src[0]).forEach(r => holes.push({ r: sh(r.map(p => [p[0] * k, p[1] * k])), d: .05, b: .014 }));
+    const L = new Float32Array(24).fill(1e9), Rr = new Float32Array(24).fill(-1e9); rings[0].forEach(p => { const b = clamp(Math.floor((p[1] / CAP + .5) * 24), 0, 23); for (let j = Math.max(0, b - 1); j <= Math.min(23, b + 1); j++) { L[j] = Math.min(L[j], p[0]); Rr[j] = Math.max(Rr[j], p[0]); } });
+    return flatCache[id] = { rings, holes, w: x1 - x0, h: y1 - y0, L, R: Rr };
+  }
+  function charmGeo(id, k, rho) {                              // local frame: origin on the strap face under the charm's centre
+    const key = id + k.toFixed(3) + rho.toFixed(3); if (charmCache.has(key)) return charmCache.get(key);
+    if (charmCache.size > 160) charmCache.clear();
+    const f = flatCharm(id), b = refine(mould(f.rings[0], f.holes, DEPTH, { bs: .028, bt: .036, bb: .008, seg: 7, low: .62, hole: .5 }), .06), g = geo(b); g.scale(k, k, k);
+    { const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { const a = p.getX(i) / rho, s = Math.sin(a), c = Math.cos(a), z = p.getZ(i), nx = n.getX(i), nz = n.getZ(i); p.setX(i, (rho + z) * s); p.setZ(i, (rho + z) * c - rho); n.setX(i, nx * c + nz * s); n.setZ(i, nz * c - nx * s); } }
+    g.computeBoundingSphere(); charmCache.set(key, g); return g;
+  }
+  function arrange(seq, max) {                                 // nestle neighbours by silhouette, not by bounding box
+    const f = seq.map(c => flatCharm(c.id)); let x = 0; const at = [];
+    f.forEach((a, i) => { if (i) { const p = f[i - 1]; let gap = 1e9; for (let j = 0; j < 24; j++) if (p.R[j] > -1e8 && a.L[j] < 1e8) gap = Math.min(gap, p.w / 2 - p.R[j] + a.L[j] + a.w / 2); x += p.w / 2 + a.w / 2 - Math.min(gap, .07) + .014; } at.push(x); });
+    const lo = f.length ? -f[0].w / 2 : 0, hi = f.length ? x + f[f.length - 1].w / 2 : 0, total = hi - lo, k = Math.min(1, max / Math.max(total, .01));
+    return { at: at.map(v => (v - (lo + hi) / 2) * k), k, f, total: total * k };
+  }
+  const born = new Map(); let nameHalf = 1, layout = { at: [], f: [], k: 1 };
+  const contact = (() => { const c = document.createElement("canvas"); c.width = 2048; c.height = 256; const t = new THREE.CanvasTexture(c); t.anisotropy = ANISO; return { c, t, m: null, mat: aoMat(t) }; })();
+  function fillCharms(group, seq, lay, place, tag) {
+    const now = performance.now(), keep = new Set(); group.clear();
+    seq.forEach((c, i) => { const q = place(lay.at[i]), m = new THREE.Mesh(charmGeo(c.id, lay.k, q.rho), charmMats[c.col]), id = tag + i + c.id; m.castShadow = m.receiveShadow = true; m.userData = { key: c.key, id, keep: true }; q.pose(m); group.add(m); keep.add(id); if (!born.has(id)) born.set(id, now); });
+    [...born.keys()].forEach(k => { if (k.startsWith(tag) && !keep.has(k)) born.delete(k); });
+  }
+  function layoutCharms() {
+    const seq = PW.seq(), on = seq.length && (S.place !== "leash" || !S.leash) ? seq : []; layout = arrange(on, 2 * C.zone); nameHalf = layout.total / 2; C.lift = Math.max(.735 * C.W, ...layout.f.map(f => f.h / 2 * layout.k)) + .002; collar.position.y = C.lift;   // rests on whichever part is tallest
+    fillCharms(charmGroup, on, layout, s => ({ rho: C.rho, pose: m => poseOn(m, C.path, s, C.T / 2 + .0008) }), "c");
+    if (contact.m) { contact.m.geometry.dispose(); collar.remove(contact.m); contact.m = null; }
+    if (on.length) {                                           // baked contact shade on the strap, from the real silhouettes
+      const span = layout.total + .5, x = contact.c.getContext("2d"), sx = 2048 / span, sy = 256 / C.W; x.clearRect(0, 0, 2048, 256); x.save(); x.shadowColor = "rgba(38,18,48,.78)"; x.shadowBlur = 34; x.shadowOffsetX = 4000; x.shadowOffsetY = 12; x.fillStyle = "#000";
+      layout.at.forEach((a, i) => { x.beginPath(); layout.f[i].rings.forEach(r => { r.forEach((p, j) => { const X = (a + p[0] * layout.k + span / 2) * sx - 4000, Y = 128 - p[1] * layout.k * sy; j ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.closePath(); }); x.fill("evenodd"); }); x.restore(); contact.t.needsUpdate = true;
+      const g = new THREE.PlaneGeometry(span, C.W * .93, 90, 1); g.translate(0, 0, C.T / 2 + .0006); contact.m = mesh(bend(g, C.path, 0), contact.mat, collar, false);
+    }
+    if (S.leash) layoutLeashCharms();
+  }
+
+  /* ---------- WATER BEADS ---------- */
+  const beadGeo = new THREE.SphereGeometry(1, 22, 14, 0, TAU, 0, 1.95); beadGeo.rotateX(PI / 2); beadGeo.translate(0, 0, .3); beadGeo.scale(1, 1, .56);
+  const beadMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, ior: 1.333, roughness: .04, thickness: .05, clearcoat: 1, clearcoatRoughness: .02, specularIntensity: 1, envMapIntensity: .75 });
+  beadMat.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <transmission_fragment>", "#include <transmission_fragment>\n totalDiffuse *= 1.0 - 0.30 * smoothstep( 0.0, 0.85, normal.y ) + 0.42 * smoothstep( 0.05, 0.8, - normal.y );"); };   // light enters at the top, focuses at the bottom
+  function inside(p, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p[1]) !== (r[j][1] > p[1]) && p[0] < (r[j][0] - r[i][0]) * (p[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }
+  function makeDrops() {
+    dropGroup.clear(); if (!S.wet) return; seed = 4211;
+    const out = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), size = () => .008 + .052 * Math.pow(rnd(), 2.9);
+    const scatter = (n, pick, ok, put) => { const got = []; for (let i = 0; i < n * 5 && got.length < n; i++) { const p = pick(), r = size(); if (!ok(p, r) || got.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < (q[2] + r) * 1.12)) continue; got.push([p[0], p[1], r]); const sq = 1 + (rnd() - .5) * .3; put(p, new V3(r * sq, r / sq, r)); } };
+    const onPath = z => (p, s) => { const f = C.path.at(p[0]); Q.setFromEuler(E.set(0, Math.atan2(f.nx, f.nz), 0)); out.push(M.clone().compose(new V3(f.x + f.nx * z, p[1], f.z + f.nz * z), Q, s)); };
+    const spans = layout.at.map((a, i) => [a - layout.f[i].w / 2 * layout.k - .01, a + layout.f[i].w / 2 * layout.k + .01]), W = C.W, lo = C.sT + 1.3 * W, hi = C.H - 4.05 * W;
+    scatter(110, () => [lerp(lo, hi, rnd()), (rnd() - .5) * W * .9], (p, r) => Math.abs(p[1]) + r < W * .47 && !spans.some(q => p[0] + r > q[0] && p[0] - r < q[1]), onPath(C.T / 2));
+    scatter(34, () => [C.H + lerp(-.8, .42, rnd()) * W, (rnd() - .5) * W * 1.36], (p, r) => { const x = (p[0] - C.H) / W, e = r / W + .09; return Math.abs(p[1]) / W + e < (x > .1 || x < -.76 ? .73 : .40) && x + e < .47; }, onPath(.36 * W));
+    charmGroup.children.forEach((m, i) => { const f = layout.f[i], k = layout.k; m.updateMatrix(); const base = new THREE.Matrix4().compose(m.position, m.quaternion, new V3(1, 1, 1));
+      scatter(Math.round(26 * f.w / .5), () => [(rnd() - .5) * f.w, (rnd() - .5) * f.h], (p, r) => { const e = r * .8 + .046; if (!inside(p, f.rings[0]) || f.holes.some(q => inside(p, q.r))) return false; return ![f.rings[0]].concat(f.holes.map(q => q.r)).some(g => g.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < e)); },
+        (p, s) => { const a = p[0] * k / C.rho, rr = C.rho + DEPTH * k; out.push(M.clone().compose(new V3(rr * Math.sin(a), p[1] * k, rr * Math.cos(a) - C.rho), Q.setFromEuler(E.set(0, a, 0)), s.multiplyScalar(Math.max(k, .75))).premultiply(base)); }); });
+    const im = new THREE.InstancedMesh(beadGeo, beadMat, out.length); out.forEach((m, i) => im.setMatrixAt(i, m)); im.userData.keep = true; im.castShadow = true; im.receiveShadow = false; im.frustumCulled = false; dropGroup.add(im);
+  }
+
+  /* ---------- shared small parts ---------- */
+  const put = (o, x, y, z, ry) => { o.position.set(x, y, z); if (ry) o.rotation.y = ry; return o; };
+  const white = g => { const n = g.attributes.position.count; if (!g.attributes.color) g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(n * 3).fill(1), 3)); return g; };
+  const plate = (outer, holes, h, o, mat, parent) => { const g = geo(mould(outer, holes, h, o)); return mesh(g, mat, parent); };
+  function boxX(parent, w, h) {                                // the stitched box with an X, as dashes in the strap colour
+    const D = [], line = (x0, y0, x1, y1) => { const l = Math.hypot(x1 - x0, y1 - y0), n = Math.round(l / .036); for (let i = 0; i < n; i++) { const u = (i + .5) / n; D.push([lerp(x0, x1, u), lerp(y0, y1, u), Math.atan2(y1 - y0, x1 - x0)]); } }, a = w / 2, b = h / 2;
+    line(-a, -b, a, -b); line(a, -b, a, b); line(a, b, -a, b); line(-a, b, -a, -b); line(-a, -b, a, b); line(-a, b, a, -b);
+    const im = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.0042, .017, 3, 6).rotateZ(PI / 2), threadMat, D.length), m = new THREE.Matrix4(); D.forEach((d, i) => im.setMatrixAt(i, m.makeRotationZ(d[2]).setPosition(d[0], d[1], 0))); im.receiveShadow = true; parent.add(im); return im;
+  }
+
+  /* ---------- MATCHING LEASH: coiled on its edge, satin silver snap hook ---------- */
+  const leash = new THREE.Group(), leashCharms = new THREE.Group(); let leashAt = null, LW = .36, LT = .05; table.add(leash); leash.visible = false;
+  function buildLeash() {
+    const te = 1.15, turns = 4.6, P = [[.63, -.12], [.5, -.55], [.12, -.9], [-.25, -.98]], rOf = t => 1.36 - (te - t) / TAU * .083 + .07 * sstep(te - 4.2, te, t);
+    for (let t = te - turns * TAU + .1; t < te - .001; t += .22) P.push([rOf(t) * Math.sin(t), rOf(t) * Math.cos(t)]);
+    const e = [rOf(te) * Math.sin(te), rOf(te) * Math.cos(te)], d = [Math.cos(te), -Math.sin(te)], nn = [Math.sin(te), Math.cos(te)], tip = (l, o) => [e[0] + d[0] * l + nn[0] * o, e[1] + d[1] * l + nn[1] * o], L0 = .8;
+    const F = edgeFrames(P.concat([tip(0, 0), tip(.25, .015), tip(.5, .02), tip(L0 - .08, .005), tip(L0, .03), tip(L0 + .035, .06), tip(L0, .095), tip(L0 - .1, .09), tip(.5, .078), tip(.18, .068)]), false, .07);
+    const body = new THREE.Group(); body.position.y = LW / 2 + .004; leash.add(body);
+    mesh(geo(strapSolid(F, LW, LT, false, (f, y, n) => { const r = Math.hypot(f.p.x, f.p.z), depth = r < 1.34 ? .62 : 1; return lerp(depth, 1, sstep(.1, .5, y / LW)) * lerp(.85, 1, sstep(-.5, 0, y / LW)); }), true), strapMat, body);
+    const st = new THREE.Group(), a = Math.atan2(nn[0], nn[1]), c = tip(.42, .078 + LT / 2 + .001); put(st, c[0], 0, c[1], a); boxX(st, .22, .2); body.add(st);
+    /* wrist loop inside the coil, with its little clip */
+    mesh(geo(strapSolid(edgeFrames([[-.62, .12], [-.42, -.42], [.08, -.66], [.52, -.42], [.6, .1], [.3, .5], [-.12, .62], [-.5, .5]], true, .06), LW, LT, true), true), strapMat, body);
+    const clip = new THREE.Group(); put(clip, -.6, 0, .28, -1.95); body.add(clip);
+    const cb = { bs: .035, bt: .035, bb: .02, low: .8 }; put(plate(rpoly([[-.2, -.21, .05], [.06, -.21, .05], [.06, .21, .05], [-.2, .21, .05]], 1), [], .14, cb, bodyMat, clip), 0, 0, -.07); put(plate(rpoly([[.075, -.2, .04], [.26, -.2, .07], [.26, .2, .07], [.075, .2, .04]], 1), [], .13, cb, bodyMat, clip), 0, 0, -.065);
+    /* snap hook: rectangular swivel eye, collar, teardrop body with its gate */
+    const hook = new THREE.Group(), hp = tip(L0 + .0, .06); put(hook, hp[0], 0, hp[1], te); body.add(hook); const w = LW;
+    const eye = [[0, -.5], [0, 0], [0, .5], [.05, .6], [.16, .63], [.4, .6], [.56, .46], [.62, .2], [.62, -.2], [.56, -.46], [.4, -.6], [.16, -.63], [.05, -.6]].map(p => new V3(p[0] * w, p[1] * w, 0));
+    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(eye, true, "centripetal"), 90, .068 * w, 14, true), metal, hook);
+    const lathe = pr => { const g = new THREE.LatheGeometry(pr.map(p => new THREE.Vector2(p[0] * w, p[1] * w)), 30); g.rotateZ(-PI / 2); return mesh(g, metal, hook); };
+    lathe([[0, .46], [.15, .46], [.17, .49], [.17, .56], [.2, .6], [.2, .69], [.13, .73], [.13, .8], [.2, .83], [.21, .9], [.17, .95], [.14, 1.2], [0, 1.2]]);
+    const jaw = new THREE.Group(); jaw.position.x = 1.0 * w; jaw.rotation.set(-PI / 2, .055, 0, "YXZ"); hook.add(jaw);
+    const q = (r) => r.map(p => [p[0] * w, p[1] * w]); put(plate(q(hull2(.12, .17, 1.62, .66, 26)), [{ r: q(hull2(.62, .10, 1.62, .42, 22)), b: .1 * w }], .24 * w, { bs: .11 * w, bt: .11 * w, bb: .1 * w, low: 1, hole: 1, seg: 8 }, metal, jaw), 0, 0, -.12 * w);
+    const cut = (x, y, r) => { const m = mesh(new THREE.BoxGeometry(.012, .27 * w, .245 * w), groove, jaw, false); m.position.set(x * w, y * w, 0); m.rotation.z = r; }; cut(.72, .31, -.32); cut(1.78, .53, .2);
+    const pin = mesh(new THREE.CylinderGeometry(.07 * w, .075 * w, .27 * w, 20).rotateX(PI / 2), metal, jaw); pin.position.set(.32 * w, .1 * w, 0);
+    body.add(leashCharms); const acc = [0]; F.forEach((f, i) => { if (i) acc.push(acc[i - 1] + f.p.distanceTo(F[i - 1].p)); });
+    let c0 = 0; F.forEach((f, i) => { const r = Math.hypot(f.p.x, f.p.z); if (r > 1.36 && !c0 && Math.abs(Math.atan2(f.p.x, f.p.z) + .28) < .06) c0 = acc[i]; });
+    leashAt = s => { const g = c0 + s; let i = acc.findIndex(v => v > g); i = Math.max(1, i); const u = (g - acc[i - 1]) / (acc[i] - acc[i - 1]), p = F[i - 1].p.clone().lerp(F[i].p, u), n = F[i - 1].n.clone().lerp(F[i].n, u).normalize(); return { p, n }; };
+    leash.position.set(-2.75, 0, -2.35);
+  }
+  function layoutLeashCharms() {
+    const seq = S.place === "collar" ? [] : PW.seq(), lay = arrange(seq, 2.9); if (lay.k > .66) { const f = .66 / lay.k; lay.at = lay.at.map(v => v * f); lay.k = .66; }
+    fillCharms(leashCharms, seq, lay, s => { const f = leashAt(s); return { rho: 1.40, pose: m => { m.position.copy(f.p).addScaledVector(f.n, LT / 2); m.rotation.y = Math.atan2(f.n.x, f.n.z); } }; }, "l");
+    leashCharms.position.y = seq.length ? .07 : 0;
+  }
+
+  /* ---------- STEP-IN HARNESS: laid flat as in the product flat-lay. Every fitting is colour-matched. ---------- */
+  const harness = new THREE.Group(); table.add(harness); harness.visible = false;
+  function buildHarness() {
+    const k = .0108, A = (px, py, h) => [(px - 300) * k, (py - 1160) * k, h || .03], w = .27, t = .05;
+    const run = pts => mesh(geo(strapSolid(flatFrames(pts), w, t, false), true), strapMat, harness);
+    const flat = (px, py, ang, y) => { const g = new THREE.Group(); const p = A(px, py); g.position.set(p[0], y || 0, p[1]); g.rotation.set(-PI / 2, 0, ang); harness.add(g); return g; };
+    const torus = (px, py, r, y) => { const g = white(new THREE.TorusGeometry(r, .026, 14, 44)), m = mesh(g, bodyMat, harness), p = A(px, py); m.rotation.x = -PI / 2; m.position.set(p[0], y || .055, p[1]); return m; };
+    run([A(171, 1086, .07), A(196, 1101), A(235, 1124), A(290, 1146), A(330, 1160), A(362, 1174, .07)]);
+    run([A(370, 1186, .07), A(368, 1206), A(364, 1240), A(352, 1285), A(326, 1306), A(286, 1289), A(228, 1244), A(172, 1209), A(134, 1199, .05), A(119, 1196, .05)]);
+    run([A(168, 1092, .075), A(158, 1118), A(146, 1150), A(136, 1178), A(131, 1194, .08)]);
+    run([A(303, 1126, .05), A(297, 1140, .085), A(290, 1153, .085), A(272, 1186, .04), A(248, 1226, .05), A(238, 1246, .085), A(228, 1262, .085), A(220, 1276, .05)]);
+    run([A(166, 1080, .07), A(148, 1052), A(126, 1024), A(108, 1000, .07)]);
+    run([A(376, 1179, .07), A(400, 1176), A(440, 1173), A(486, 1166, .07)]);
+    torus(169, 1086, .105); torus(369, 1181, .105);
+    /* D-rings at both ends */
+    [[109, 1002, 2.25], [484, 1166, .12]].forEach(([x, y, a]) => { const g = flat(x, y, a, .06), r = .15, q = [[-.03, -.8], [-.03, 0], [-.03, .8], [.1, 1], [.5, .92], [.95, .5], [1.08, 0], [.95, -.5], [.5, -.92], [.1, -1]].map(p => new V3(p[0] * r, p[1] * r, 0)); mesh(white(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q, true, "centripetal"), 60, .03, 12, true)), bodyMat, g); });
+    /* adjusters, side-release clip, keepers */
+    const rim = { bs: .028, bt: .028, bb: .014, low: .8 }, slider = g => { plate(rpoly([[-.19, -.19, .05], [.19, -.19, .05], [.19, .19, .05], [-.19, .19, .05]], 1), [{ r: rpoly([[-.13, -.14, .03], [.13, -.14, .03], [.13, .14, .03], [-.13, .14, .03]], 1), b: .014 }], .085, rim, bodyMat, g); const s = plate(rpoly([[-.115, -.132, .02], [.115, -.132, .02], [.115, .132, .02], [-.115, .132, .02]], 1), [], .045, { bs: .04, bt: .035, bb: .004, low: .6 }, strapMat, g); s.position.z = .03; };
+    slider(flat(236, 1125, -.42, .035)); slider(flat(359, 1262, 1.3, .035));
+    const sb = flat(151, 1136, 1.21, .02); sb.scale.setScalar(.86); plate(rpoly([[-.24, -.2, .05], [.02, -.2, .02], [.02, .2, .02], [-.24, .2, .05]], 1), [], .13, rim, bodyMat, sb); plate(rpoly([[.03, -.2, .02], [.12, -.2, .04], [.14, -.12, .03], [.22, -.12, .03], [.24, -.19, .04], [.34, -.19, .05], [.34, .19, .05], [.24, .19, .04], [.22, .12, .03], [.14, .12, .03], [.12, .2, .04], [.03, .2, .02]], 1), [], .125, rim, bodyMat, sb);
+    [[206, 1106, -.5], [414, 1175, .06], [350, 1284, .75], [133, 1183, 1.25]].forEach(([x, y, a]) => { const g = flat(x, y, a, .03); plate(rpoly([[-.045, -.16, .03], [.045, -.16, .03], [.045, .16, .03], [-.045, .16, .03]], 1), [], .05, { bs: .02, bt: .02, bb: .01, low: .8 }, bodyMat, g); });
+    [[134, 1034, -.9, .058], [452, 1171, .1, .072], [334, 1162, -.4, .066], [266, 1196, 1.03, .072], [366, 1222, 1.48, .066]].forEach(([x, y, a, z]) => { const g = flat(x, y, a, z); boxX(g, .17, .16); });
+    harness.position.set(2.5, 0, -2.75);
+  }
+
+  /* ---------- SQUISHY BONE POOP BAG HOLDER: puffy bone, ten round holes, moulded loop, silver carabiner, two free charms ---------- */
+  const holder = new THREE.Group(), clipOns = { a: new THREE.Group(), b: new THREE.Group() }; table.add(holder); holder.visible = false;
+  function buildHolder() {
+    const g = new THREE.Group(); g.rotation.x = -PI / 2; holder.add(g);
+    const bone = unionRing([[-.72, .3, .36], [-.72, -.3, .36], [.72, .3, .36], [.72, -.3, .36], [0, 0, .47], [-.35, 0, .46], [.35, 0, .46]], 220, 5), H = .58;
+    const holes = [[-.60, .20], [-.20, .19], [.20, .19], [.60, .20], [-.40, 0], [0, 0], [.40, 0], [-.60, -.20], [-.20, -.19], [.20, -.19], [.60, -.20]];
+    plate(bone, holes.map(h => ({ r: oval(h[0], h[1], .06, .06, 30), b: .016 })), H, { bs: .17, bt: .21, bb: .15, low: .8, hole: .2, seg: 14 }, holderMat, g);
+    put(mesh(new THREE.ShapeGeometry(new THREE.Shape(bone.map(p => new THREE.Vector2(p[0] * .8, p[1] * .74)))), holeMat, g, false), 0, 0, H * .62);
+    const loop = [[-.17, .4], [-.17, .55], [-.12, .67], [0, .72], [.12, .67], [.17, .55], [.17, .4]].map(p => new V3(p[0] + .02, p[1], H * .5)); mesh(white(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(loop), 50, .055, 16)), holderMat, g);
+    const clip = new THREE.Group(); clip.position.set(.04, .63, H * .5); clip.rotation.set(-.33, .62, -.35, "ZYX"); g.add(clip); const ov = []; for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, c = Math.cos(a), s = Math.sin(a); ov.push(new V3(.125 * Math.sign(c) * Math.pow(Math.abs(c), .75), .3 + .32 * Math.sign(s) * Math.pow(Math.abs(s), .65), 0)); }
+    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ov, true), 90, .026, 12, true), metal, clip); [.12, .5].forEach(y => { const r = mesh(new THREE.TorusGeometry(.027, .005, 8, 20).rotateX(PI / 2), metal, clip); r.position.set(.124, y, 0); });
+    const M = {}, col = h => M[h] || (M[h] = sil(h, { normalScale: new THREE.Vector2(.08, .08) })), chip = (par, r, h, hex, z, b) => { const m = plate(r, [], h, { bs: b || .012, bt: b || .012, bb: .004, low: .8, seg: 5 }, col(hex), par); m.position.z = z || 0; return m; };
+    const at = (grp, x, y, r) => { const q = new THREE.Group(); q.position.set(x, y, H - .012); q.rotation.z = r; grp.add(q); return q; }; g.add(clipOns.a, clipOns.b);
+    { const q = at(clipOns.a, -.5, .16, .12); chip(q, unionRing([[0, 0, .2], [-.15, .16, .085], [.15, .16, .085]], 90, 1), .07, "#33478F", 0, .03); [-1, 1].forEach(s => { chip(q, oval(.15 * s, .165, .04, .04), .078, "#F3A8C4"); chip(q, oval(.085 * s, .05, .02, .024), .085, "#20203A"); }); chip(q, oval(0, -.05, .105, .09), .095, "#F3A8C4", 0, .02); chip(q, oval(0, -.02, .035, .026), .11, "#20203A"); }
+    const flower = (par, n, rad, pr, off, hex, out, cc) => { const u = (x) => unionRing([[0, 0, off]].concat(Array.from({ length: n }, (_, i) => { const a = i / n * TAU + .3; return [off * Math.cos(a), off * Math.sin(a), pr + x]; })), 160, 1); chip(par, u(.022), .055, out); chip(par, u(0), .075, hex, 0, .016); chip(par, oval(0, 0, rad, rad), .1, cc, 0, .02); };
+    flower(at(clipOns.a, .38, -.17, .1), 5, .075, .085, .125, "#F6D13F", "#33478F", "#33478F");
+    flower(at(clipOns.b, -.5, -.16, 0), 10, .07, .046, .165, "#FBF8F1", "#2A2A2A", "#F4C92E");
+    { const q = at(clipOns.b, .5, .16, -.12), capR = (k) => rpoly([[-.23 * k, -.03 * k, .06], [.23 * k, -.03 * k, .06], [.2 * k, .13 * k, .1], [0, .24 * k, .16], [-.2 * k, .13 * k, .1]], 1, .03), stem = e => rpoly([[-.075 - e, -.19 - e, .04], [.075 + e, -.19 - e, .04], [.06 + e, 0, .02], [-.06 - e, 0, .02]], 1, .03); chip(q, capR(1.1), .055, "#2A2A2A"); chip(q, stem(.02), .055, "#2A2A2A"); chip(q, stem(0), .07, "#F0D5AE", 0, .016); chip(q, capR(.98), .085, "#DE3B34", 0, .02); [[-.1, .07, .04, .05], [.03, .13, .045, .032], [.12, .05, .038, .045], [-.01, .02, .03, .022]].forEach(s => chip(q, oval(s[0], s[1], s[2], s[3]), .094, "#FBF8F1")); }
+    holder.position.set(3.05, .0, .35); holder.rotation.y = .16; holder.scale.setScalar(.95);
+  }
+
+  /* ---------- soft ambient contact under everything on the table ---------- */
+  const ground = (() => { const c = document.createElement("canvas"); c.width = c.height = 1024; const t = new THREE.CanvasTexture(c), m = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), aoMat(t)); m.rotation.x = -PI / 2; m.position.set(0, .0015, -1); m.renderOrder = 2; table.add(m); return { c, t, m }; })();
+  function drawGround() {
+    const x = ground.c.getContext("2d"), k = 1024 / 14, X = v => (v + 7) * k, Z = v => (v + 1 + 7) * k; x.clearRect(0, 0, 1024, 1024);
+    const soft = (blur, a, draw) => { x.save(); x.shadowColor = "rgba(84,54,48," + a + ")"; x.shadowBlur = blur; x.shadowOffsetX = 3000; x.translate(-3000, 0); x.lineCap = x.lineJoin = "round"; draw(); x.restore(); };
+    const ring = w => { x.lineWidth = w; x.beginPath(); for (let i = 0; i <= 120; i++) { const f = C.path.at(i / 120 * C.path.L); x.lineTo(X(f.x), Z(f.z)); } x.stroke(); };
+    soft(40, .34, () => ring(16)); soft(12, .30, () => ring(9));
+    if (S.leash) soft(20, .4, () => { x.lineWidth = 26; x.beginPath(); x.arc(X(leash.position.x), Z(leash.position.z), 1.2 * k, 0, TAU); x.stroke(); });
+    if (S.holder) soft(22, .5, () => { x.beginPath(); x.ellipse(X(3.05), Z(.35), .85 * k, .42 * k, -.16, 0, TAU); x.fill(); });
+    ground.t.needsUpdate = true;
+  }
+
+  /* ---------- the sweep: seamless curved backdrop, unlit so its cream stays exact, with a light pool and optional window shadows ---------- */
+  const fronds = (() => { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 512, 512); x.save(); x.shadowColor = "#000"; x.shadowBlur = 16; x.shadowOffsetX = 2000; x.translate(-2000, 0); x.lineCap = "round";
+    [[-40, 40, .45, 520], [-20, 300, -.15, 460], [540, -20, 2.35, 480]].forEach(([px, py, a, len]) => { for (let i = 0; i < 26; i++) { const u = i / 26, cx = px + Math.cos(a + u * .35) * len * u, cy = py + Math.sin(a + u * .35) * len * u, l = 120 * Math.sin(PI * (.12 + .85 * u)); [-1, 1].forEach(s => { const b = a + u * .35 + s * (1.05 - .4 * u); x.lineWidth = 9 - 5 * u; x.beginPath(); x.moveTo(cx, cy); x.quadraticCurveTo(cx + Math.cos(b) * l * .5, cy + Math.sin(b) * l * .5 - 6, cx + Math.cos(b) * l, cy + Math.sin(b) * l + 10); x.stroke(); }); } }); x.restore(); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t; })();
+  const sweepMat = new THREE.ShaderMaterial({ toneMapped: false, uniforms: { f: { value: new V3() }, w: { value: new V3() }, p: { value: new V3() }, g: { value: 0 }, tex: { value: fronds } },
+    vertexShader: "varying vec3 v; void main(){ v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
+    fragmentShader: `varying vec3 v; uniform vec3 f, w, p; uniform float g; uniform sampler2D tex;
+      void main(){ float up = v.y + max(0., -v.z - 5.) * .35; vec3 c = mix(f, w, smoothstep(0., 9., up)); float d = length(vec2(v.x * .8, v.z + .4));
+        c = mix(c, p, .85 * exp(-d * d / 26.) * step(v.y, 2.) ); c *= 1. - .055 * smoothstep(5., 15., d);
+        vec2 q = vec2(v.x / 13. + .5, .55 - (v.z - v.y * 1.1) / 13.); if (g > .001) c *= mix(vec3(1.), mix(vec3(.80,.80,.86), vec3(1.), texture2D(tex, q).r), g * smoothstep(1.5, 5., d));
+        c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453) - .5) / 200.; gl_FragColor = vec4(c, 1.); }` });
+  const sweepGeo = (() => { const prof = [[0, 40], [0, -7]]; for (let i = 1; i <= 24; i++) { const a = i / 24 * PI / 2; prof.push([6 - 6 * Math.cos(a), -7 - 6 * Math.sin(a)]); } prof.push([40, -13]); const p = [], ix = []; prof.forEach((q, i) => { p.push(-60, q[0], q[1], 60, q[0], q[1]); if (i) { const a = i * 2; ix.push(a - 2, a - 1, a, a - 1, a + 1, a); } }); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); return g; })();
+  const sweep = new THREE.Mesh(sweepGeo, sweepMat); sweep.renderOrder = -2; sweepMat.side = THREE.DoubleSide; scene.add(sweep);
+  const shadowMat = new THREE.ShadowMaterial({ color: 0x4a2f3a, opacity: .3, toneMapped: false }); { const m = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), shadowMat); m.rotation.x = -PI / 2; m.position.y = .0008; m.receiveShadow = true; m.renderOrder = 1; scene.add(m); }
+
+  /* ---------- lighting ---------- */
+  const key = new THREE.DirectionalLight(0xffffff, 1), fill = new THREE.DirectionalLight(0xffffff, 1), rimL = new THREE.DirectionalLight(0xffffff, 1); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .012; scene.add(key, key.target, fill, rimL);
+  const PRE = {
+    softbox: { key: [2.05, "#FFF8EF", [-3.6, 5.6, 6.0]], fill: [1.0, "#F3F5FF", [4.5, 1.6, 6]], rim: [.55, "#FFFFFF", [3.5, 4, -6]], env: 1, soft: .34, floor: "#F6EEE1", wall: "#EFE4D4", pool: "#FCF7EE", gobo: 0, shade: "#4A2F3A", op: .30,
+      sky: ["#FFFDF8", .62, "#F4E9DA", .52], panels: [[[0, 7, 1], [9, 7], "#FFFCF6", 2.0], [[1, 2.5, 10], [10, 5], "#FFFDF9", 1.5], [[-8, 3, 3], [4, 7], "#FFF1DF", 2.6], [[8, 2.5, 3], [4, 6], "#EAF1FF", 1.5], [[3, 4, -8], [9, 1.6], "#FFFFFF", 3.4]] },
+    morning: { key: [2.75, "#FFF3E0", [-5.6, 5.2, 4.2]], fill: [1.25, "#F1F4FF", [4.5, 1.6, 6]], rim: [.45, "#FFFFFF", [4, 4, -6]], env: .86, soft: .11, floor: "#F9F0DF", wall: "#DDE9EE", pool: "#FFF9EC", gobo: 1, shade: "#3D3A56", op: .36,
+      sky: ["#DCE9F8", .85, "#F8EBD6", .75], panels: [[[-8, 5, 4], [2.6, 2.6], "#FFE7BF", 11], [[2, 8, 2], [10, 5], "#DCEBFF", 1.7], [[8, 2, 3], [3, 6], "#E4F0FF", 1.2]] },
+    golden: { key: [2.35, "#FFE2BD", [-6.2, 3.9, 4.0]], fill: [1.35, "#FFF1EA", [4.5, 1.6, 6]], rim: [1.7, "#FFAE66", [5.5, 3, -5]], env: .92, soft: .2, floor: "#F9E6CC", wall: "#F0C8A0", pool: "#FFF1DA", gobo: .55, shade: "#5E2E30", op: .36,
+      sky: ["#F8E6E0", .8, "#FAE8D2", .8], panels: [[[-8, 3, 3], [3, 5], "#FFD9A8", 5], [[0, 7, 2], [8, 6], "#FFF2E4", 2.2], [[7, 2.5, -6], [6, 3], "#FF9E55", 5.5], [[8, 2, 4], [3, 5], "#FFE4DA", 1.1]] } };
+  const pm = new THREE.PMREMGenerator(renderer), envs = {};
+  function envOf(id) {                                         // photographic studio, built from softboxes and baked for reflections
+    if (envs[id]) return envs[id]; const d = PRE[id], s = new THREE.Scene(), a = new THREE.Color(d.sky[0]).multiplyScalar(d.sky[1]), b = new THREE.Color(d.sky[2]).multiplyScalar(d.sky[3]);
+    const dome = new THREE.SphereGeometry(20, 32, 20), p = dome.attributes.position, c = new Float32Array(p.count * 3), q = new THREE.Color(); for (let i = 0; i < p.count; i++) { q.copy(b).lerp(a, sstep(-6, 12, p.getY(i))); c.set([q.r, q.g, q.b], i * 3); } dome.setAttribute("color", new THREE.BufferAttribute(c, 3)); s.add(new THREE.Mesh(dome, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+    d.panels.forEach(([pos, size, col, pow]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(size[0], size[1]), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(pow), side: THREE.DoubleSide })); m.position.set(...pos); m.lookAt(0, 0, 0); s.add(m); });
+    return envs[id] = pm.fromScene(s, .025, .1, 60).texture;
+  }
+  const rgb = h => { const n = parseInt(h.slice(1), 16); return new V3((n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); };
+  const flatten = id => { const d = PRE[id], o = {}; ["key", "fill", "rim"].forEach(k => { o[k + "I"] = d[k][0]; o[k + "C"] = new THREE.Color(d[k][1]); o[k + "P"] = new V3(...d[k][2]); }); return Object.assign(o, { soft: d.soft, f: rgb(d.floor), w: rgb(d.wall), p: rgb(d.pool), g: d.gobo, sh: new THREE.Color(d.shade), op: d.op, env: d.env }); };
+  let look = null, lookFrom = null, lookTo = null, lookT = 1, lightId = null, reach = 3;
+  function applyLook() {
+    [["key", key], ["fill", fill], ["rim", rimL]].forEach(([k, l]) => { l.intensity = look[k + "I"]; l.color.copy(look[k + "C"]); l.position.copy(look[k + "P"]); });
+    key.position.normalize().multiplyScalar(14); key.target.position.set(0, 0, 0);
+    const c = key.shadow.camera; c.left = c.bottom = -reach; c.right = c.top = reach; c.near = 14 - reach - 1.2; c.far = 14 + reach + 1.2; c.updateProjectionMatrix();
+    key.shadow.radius = look.soft * (c.far - c.near) / (2 * reach);
+    const u = sweepMat.uniforms; u.f.value.copy(look.f); u.w.value.copy(look.w); u.p.value.copy(look.p); u.g.value = look.g; shadowMat.color.copy(look.sh); shadowMat.opacity = look.op;
+    [strapMat, bodyMat, logoMat, holderMat, ...Object.values(charmMats)].forEach(m => m.envMapIntensity = look.env); shadowDirty = dirty = true;
+  }
+  function setLight(id, now) { if (id === lightId) return; lightId = id; scene.environment = envOf(id); lookTo = flatten(id); if (now || !look) { look = flatten(id); lookT = 1; applyLook(); } else { lookFrom = Object.fromEntries(Object.entries(look).map(([k, v]) => [k, v.clone ? v.clone() : v])); lookT = 0; } }
+
+  /* ---------- camera: presets are framed from the geometry, so any name, size, set or screen shape fits ---------- */
+  const view = { yaw: -.45, el: .3, d: 9, t: new V3() }, goal = { yaw: 0, el: .3, d: 9, t: new V3() }; let from = null, moveT = 1, zoom = 1, dirty = true, shadowDirty = true, auto = true, spinV = 0, flingY = 0, flingE = 0;
+  const box = (x0, x1, y0, y1, z0, z1) => { const o = []; [x0, x1].forEach(x => [y0, y1].forEach(y => [z0, z1].forEach(z => o.push(new V3(x, y, z))))); return o; };
+  const ringPts = (r, h) => { const o = []; for (let i = 0; i < 24; i++) [0, h].forEach(y => o.push(new V3(r * Math.sin(i / 24 * TAU), y, r * Math.cos(i / 24 * TAU)))); return o; };
+  function allPts() { let p = ringPts(C.R + .2, C.lift * 2); if (S.leash) p = p.concat(box(-4.3, -.3, 0, .4, -4.0, -.9)); if (S.harness) p = p.concat(box(.3, 4.8, 0, .1, -4.6, -1.0)); if (S.holder) p = p.concat(box(2.0, 4.2, 0, .5, -.6, .95)); return p; }
+  const Y = new V3(0, 1, 0);
+  function fit(pts, yaw, el, mx, my) {                         // smallest distance that keeps every point inside the frame
+    const q = pts.map(p => p.clone().applyAxisAngle(Y, yaw)), R3 = new V3(1, 0, 0), D = new V3(0, Math.sin(el), Math.cos(el)), U = new V3(0, Math.cos(el), -Math.sin(el));
+    const tv = Math.tan(camera.fov * PI / 360) / my, th = Math.tan(camera.fov * PI / 360) * camera.aspect / mx, t = new V3(); let d = 9;
+    q.forEach(p => t.add(p)); t.divideScalar(q.length);
+    for (let k = 0; k < 14; k++) { let l = 1e9, r = -1e9, b = 1e9, u = -1e9; q.forEach(p => { const v = p.clone().sub(t), z = d - v.dot(D), x = v.dot(R3) / z, y = v.dot(U) / z; l = Math.min(l, x); r = Math.max(r, x); b = Math.min(b, y); u = Math.max(u, y); }); t.addScaledVector(R3, (l + r) / 2 * d).addScaledVector(U, (b + u) / 2 * d); d *= lerp(1, Math.max((r - l) / 2 / th, (u - b) / 2 / tv), .8); }
+    return { yaw, el, d, t };
+  }
+  function goalFor(id) {
+    const set = S.leash || S.harness || S.holder, tall = camera.aspect < 1.05, h = C.lift * 2;
+    if (id === "front") { const a = Math.min(PI / 2, Math.max(nameHalf, .8) / C.R + .04), r = C.R + .2; return fit([-1, -.7, -.35, 0, .35, .7, 1].flatMap(q => [0, h].map(y => new V3(r * Math.sin(q * a), y, r * Math.cos(q * a)))), 0, .13, 1.1, 1.7); }
+    if (id === "buckle") { const c = PI - .10, r = C.R; return fit([-1.12, -.5, 0, .4, .56].flatMap(a => [0, h].map(y => new V3(r * Math.sin(c + a), y, r * Math.cos(c + a)))), -c, .2, 1.14, 1.75); }
+    if (id === "top") return fit(allPts(), set ? 0 : -.12, 1.5, 1.14, 1.34);
+    return set ? fit(allPts(), -.16, .66, 1.08, 1.32) : fit(allPts(), -.30, .32, tall ? 1.1 : 1.2, 1.5);
+  }
+  function go(id, now) { const g = goalFor(id); zoom = 1; auto = true; g.yaw = view.yaw + Math.atan2(Math.sin(g.yaw - view.yaw), Math.cos(g.yaw - view.yaw)); Object.assign(goal, g); flingY = flingE = 0; if (now || calm) { view.yaw = g.yaw; view.el = g.el; view.d = g.d; view.t.copy(g.t); moveT = 1; shadowDirty = dirty = true; } else { from = { yaw: view.yaw, el: view.el, d: view.d, t: view.t.clone() }; moveT = 0; } }
+  const placeCam = () => { const d = view.d * zoom; camera.position.set(view.t.x, view.t.y + d * Math.sin(view.el), view.t.z + d * Math.cos(view.el)); camera.up.set(0, 1, 0); camera.lookAt(view.t); table.rotation.y = view.yaw; };
+
+  /* ---------- drag, pinch, wheel, keys, tap a letter ---------- */
+  const ptr = new Map(); let moved = 0, pinch = 0; const ray = new THREE.Raycaster();
+  const hit = e => { const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera); const o = ray.intersectObjects([charmGroup, gear].concat(leash.visible ? [leashCharms] : []), true)[0]; return o && o.object.userData.key !== undefined ? o.object.userData.key : null; };
+  const free = () => { if (moveT < 1) { moveT = 1; } auto = false; };
+  canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; flingY = flingE = 0; canvas.classList.add("drag"); });
+  canvas.addEventListener("pointermove", e => {
+    const p = ptr.get(e.pointerId); if (!p) { if (e.pointerType === "mouse" && !software) canvas.classList.toggle("pick", hit(e) !== null); return; }
+    const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+    if (ptr.size === 2) { const a = [...ptr.values()], l = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (pinch) zoom = clamp(zoom * pinch / l, .45, 1.7); pinch = l; free(); dirty = true; return; }
+    if (moved < 4) return; free(); const k = 5.2 / canvas.clientWidth; flingY = dx * k * 1.2; flingE = dy * k; view.yaw += flingY; view.el = clamp(view.el + flingE, .03, 1.52); shadowDirty = dirty = true;
+  });
+  const up = e => { if (!ptr.delete(e.pointerId)) return; pinch = 0; canvas.classList.remove("drag"); if (e.type === "pointerup" && moved < 5) { flingY = flingE = 0; const k = hit(e); if (k !== null) PW.cycle(k); } if (calm) flingY = flingE = 0; };
+  canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+  canvas.addEventListener("wheel", e => { e.preventDefault(); zoom = clamp(zoom * Math.exp(e.deltaY * .001), .45, 1.7); dirty = true; }, { passive: false });
+  canvas.addEventListener("keydown", e => { const k = { ArrowLeft: [-.14, 0], ArrowRight: [.14, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key]; if (k) { e.preventDefault(); free(); view.yaw += k[0]; view.el = clamp(view.el + k[1], .03, 1.52); shadowDirty = dirty = true; } else if (e.key === "+" || e.key === "=") { zoom = clamp(zoom * .9, .45, 1.7); dirty = true; } else if (e.key === "-") { zoom = clamp(zoom / .9, .45, 1.7); dirty = true; } });
+
+  /* ---------- state -> scene ---------- */
+  let last = {}; const built = {};
+  function sync(first) {
+    const ch = k => first === true || last[k] !== S[k], shape = JSON.stringify(PW.seq()) + S.size + S.place + S.leash, set = [S.leash, S.harness, S.holder].join();
+    if (ch("collar")) setGear(HEX[S.collar], first === true);
+    if (ch("holderCol")) { setHolder(HOLD_HEX[S.holderCol], first === true); clipOns.a.visible = S.holderCol !== "Pastel Green"; clipOns.b.visible = !clipOns.a.visible; shadowDirty = true; }
+    if (ch("size")) buildCollar(S.size);
+    [["leash", leash, buildLeash], ["harness", harness, buildHarness], ["holder", holder, buildHolder]].forEach(([k, g, f]) => { if (S[k] && !built[k]) { f(); built[k] = true; } g.visible = S[k]; });
+    const reshape = last.shape !== shape; if (reshape) layoutCharms();
+    if (ch("size") || last.set !== set) { reach = S.leash || S.harness ? 6.2 : S.holder ? 4.4 : C.R + .75; drawGround(); if (look) applyLook(); }
+    if (reshape || ch("wet")) makeDrops();
+    setLight(S.light, first === true);
+    if (first === true) go(S.cam, true); else if (last.camTick !== S.camTick) go(S.cam); else if (auto && (ch("size") || last.set !== set || (reshape && S.cam === "front"))) go(S.cam);
+    last = Object.assign({}, S, { shape, set }); shadowDirty = dirty = true;
+  }
+  function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (C && auto) go(S.cam, true); dirty = true; }
+  function draw() { placeCam(); if (shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; } renderer.render(scene, camera); }
+
+  let prev = 0, slow = 0, fast = 0;
+  function frame(now) {
+    requestAnimationFrame(frame); const real = Math.min(1, (now - prev) / 1000 || .016), dt = Math.min(.05, real), wasBusy = dirty; prev = now;
+    if (moveT < 1) { moveT = Math.min(1, moveT + (software ? real : dt) / .95); const t = moveT, e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; ["yaw", "el", "d"].forEach(k => view[k] = lerp(from[k], goal[k], e)); view.t.lerpVectors(from.t, goal.t, e); shadowDirty = dirty = true; }
+    spinV = lerp(spinV, S.spin && !ptr.size ? .42 : 0, .08); if (spinV > .002) { view.yaw += spinV * dt; shadowDirty = dirty = true; }
+    if (!ptr.size && Math.abs(flingY) + Math.abs(flingE) > .0004) { view.yaw += flingY; view.el = clamp(view.el + flingE, .03, 1.52); flingY *= .9; flingE *= .86; shadowDirty = dirty = true; }
+    if (lookT < 1) { lookT = Math.min(1, lookT + (software ? real : dt) / .8); const e = sstep(0, 1, lookT); Object.keys(lookTo).forEach(k => { const a = lookFrom[k], b = lookTo[k]; if (typeof a === "number") look[k] = lerp(a, b, e); else if (a.isColor) look[k].lerpColors(a, b, e); else look[k].lerpVectors(a, b, e); }); applyLook(); }
+    tints.forEach(t => { const c = t.mat.color; if (Math.abs(c.r - t.to.r) + Math.abs(c.g - t.to.g) + Math.abs(c.b - t.to.b) > .002) { c.lerp(t.to, software ? .6 : .16); if (t.mat.sheenColor) t.mat.sheenColor.copy(sheenOf(c)); dirty = true; } else c.copy(t.to); });
+    [charmGroup, leashCharms].forEach(g => g.children.forEach(m => { const a = calm || software ? 1 : clamp((now - born.get(m.userData.id)) / 340, 0, 1), s = a < 1 ? 1 + 2.2 * Math.pow(a - 1, 3) + 1.2 * Math.pow(a - 1, 2) : 1; if (m.scale.x !== s) { m.scale.setScalar(Math.max(.01, s)); shadowDirty = dirty = true; } }));
+    if (!dirty) return; dirty = false; draw();
+    if (wasBusy && !software) { if (dt > .034) slow++; else if (dt < .02) { fast++; slow = Math.max(0, slow - .5); } if (slow > 24 && dpr > 1) { dpr = Math.max(1, dpr - .35); renderer.setPixelRatio(dpr); resize(); slow = 0; } }   // step the resolution down on slower phones
+  }
+  PW.snapshot = () => { const w = 1800, h = 1800, a = camera.aspect, pr = renderer.getPixelRatio(), keep = { yaw: view.yaw, el: view.el, d: view.d, t: view.t.clone() }; renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = 1; camera.updateProjectionMatrix(); if (a > 1) view.d *= Math.min(a, 1.35); draw(); const u = canvas.toDataURL("image/png"); renderer.setPixelRatio(pr); camera.aspect = a; Object.assign(view, keep); renderer.setSize(stage.clientWidth, stage.clientHeight, false); camera.updateProjectionMatrix(); draw(); return u; };
+
+  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); studioFail("The graphics card reset. Reload the page to bring the studio back."); loadEl.classList.remove("off"); });
+  logoLoaded.then(() => {
+    const w = stage.clientWidth || 800, h = stage.clientHeight || 600; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    sync(true); PW.subs.push(sync); new ResizeObserver(resize).observe(stage); draw(); dirty = true; requestAnimationFrame(frame); loadEl.classList.add("off"); PW.ready = true;
+  }).catch(e => { console.error(e); studioFail("Something went wrong while building it. You can still design and order here."); });
+}
+</script>
+<script>setTimeout(() => { if (!PW.ready && !PW.started) studioFail("Your browser could not load it. You can still design and order here."); }, 20000);</script>
+</body>
+</html>
