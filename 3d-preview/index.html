@@ -3,206 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pawstel 3D Studio | Design your collar</title>
-<meta name="description" content="Design a Pawstel Classic Collar in a photoreal 3D studio: waterproof matte silicone, chunky name charms and matching add-ons.">
+<title>Pawstel 3D Design Studio</title>
+<meta name="description" content="Design a personalised Pawstel collar or leash in 3D: pick a colour, type the name, add charms and bundle up.">
 <meta name="theme-color" content="#FBF6EC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23B39CCB'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='9' cy='14' rx='2.4' ry='3.4'/%3E%3Cellipse cx='13.5' cy='9.5' rx='2.4' ry='3.6'/%3E%3Cellipse cx='18.5' cy='9.5' rx='2.4' ry='3.6'/%3E%3Cellipse cx='23' cy='14' rx='2.4' ry='3.4'/%3E%3Cpath d='M16 15c4 0 7 4 6 7s-4 1.5-6 1.5-5 1.5-6-1.5 2-7 6-7z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#FBF6EC;--paper:#FFFDF8;--ink:#372C45;--soft:#776C86;--line:#EBE2D3;--peri:#5F74BF;--peri-d:#4C60A8;--tint:#F3EEF9;--disp:"Fredoka","Nunito",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--cream:#FBF6EC;--paper:#FFFEFB;--ink:#372C45;--soft:#6E637E;--line:#EADFCF;--peri:#5A6FBA;--peri-d:#4A5EA6;--mint:#DDF1DF;--mint-d:#246344;--butter:#F4E5AA;--blush:#EDB3C2;--sky:#B5D9F3;--lilac:#C9BBE8;--disp:"Fredoka","Nunito",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font:600 15px/1.45 var(--body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:600 16px/1.45 var(--body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0;padding:0}
+button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--peri);outline-offset:2px}
 [hidden]{display:none!important}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 408px;height:100vh;height:100dvh}
-/* stage */
-.stage{position:relative;overflow:hidden;background:#F3EADB;min-width:0}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
-#gl.drag{cursor:grabbing}#gl.pick{cursor:pointer}
-.brand{position:absolute;left:28px;top:22px;display:flex;align-items:center;gap:14px;pointer-events:none}
-.brand img{height:46px;width:auto;display:block}
-.pills{display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(255,253,248,.86);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 6px 22px rgba(80,58,40,.10)}
-.pills button{padding:9px 16px;border-radius:99px;font-weight:700;font-size:14px;color:var(--soft);white-space:nowrap;transition:background .2s,color .2s}
-.pills button:hover{color:var(--ink)}
-.pills button[aria-pressed=true]{background:var(--ink);color:#fff}
-.cams{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 24px)}
-.tools{position:absolute;right:22px;top:22px;display:flex;gap:8px}
-.tool{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:99px;background:rgba(255,253,248,.86);font-weight:700;font-size:14px;color:var(--ink);box-shadow:0 6px 22px rgba(80,58,40,.10)}
-.tool svg{width:18px;height:18px;flex:none}
-.tool[aria-pressed=true]{background:var(--ink);color:#fff}
-.load{position:absolute;inset:0;display:grid;place-items:center;background:#F6EFE2;transition:opacity .6s;text-align:center;padding:24px;color:var(--soft)}
-.load.off{opacity:0;pointer-events:none}
-.load b{display:block;font:500 22px var(--disp);color:var(--ink);margin-bottom:4px}
-/* panel */
-.panel{display:flex;flex-direction:column;min-height:0;background:var(--paper);border-left:1px solid var(--line)}
-.scroll{flex:1;overflow-y:auto;padding:28px 28px 12px;scrollbar-width:thin;scrollbar-color:#DDD2C0 transparent}
-h1{font:500 29px/1.12 var(--disp);margin:0 0 6px;text-wrap:balance}
-.lead{margin:0 0 18px;color:var(--soft)}
-.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
-.look{border:1px solid var(--line);border-radius:14px;padding:10px 6px 9px;text-align:center;font:500 16px var(--disp);letter-spacing:.03em;background:#fff;transition:border-color .2s}
-.look:hover{border-color:var(--peri)}
-.look i{display:block;height:9px;border-radius:9px;margin:0 8px 7px}
-section{padding:18px 0;border-top:1px solid var(--line)}
-section:first-of-type{border-top:0}
-.h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px}
-h2{font:500 17px var(--disp);margin:0}
-.h span{color:var(--soft);font-size:14px;text-align:right}
-.name{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px 16px;font:500 24px var(--disp);letter-spacing:.09em;text-transform:uppercase}
-.name:focus{outline:0;border-color:var(--peri);box-shadow:0 0 0 4px rgba(95,116,191,.16)}
-.name::placeholder{color:#CBC1B4}
-.beads{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;min-height:36px}
-.bead{width:34px;height:36px;border-radius:11px;font:600 18px var(--disp);display:grid;place-items:center;color:#4A3D5C;box-shadow:inset 0 -2px 0 rgba(60,40,80,.09)}
-.bead svg{width:20px;height:20px}
-.hint{margin:8px 0 0;font-size:13.5px;color:var(--soft)}
-.sw{display:flex;gap:10px;flex-wrap:wrap}
-.sw button{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(60,40,80,.12);position:relative}
-.sw button[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border:2px solid var(--ink);border-radius:50%}
-.sw .rain{background:conic-gradient(#EDB3C2 0 25%,#F4E5AA 0 50%,#B5D9F3 0 75%,#C9BBE8 0)}
-.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gear button{border:1.5px solid var(--line);border-radius:14px;padding:9px 6px 9px;font-size:13.5px;font-weight:700;line-height:1.2;background:#fff;display:flex;flex-direction:column;align-items:stretch;text-align:center}
-.gear i{display:block;height:26px;border-radius:9px;margin-bottom:8px}
-.gear button[aria-pressed=true],.look[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#F4EDE1;border-radius:13px;padding:4px;gap:2px}
-.seg button{padding:9px 4px;border-radius:10px;font-weight:700;font-size:14px;color:var(--soft)}
-.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(70,50,30,.14)}
-.row{display:flex;align-items:center;gap:10px;margin-top:10px}
-.row>label,.row>span:first-child{width:44px;color:var(--soft);font-size:14px;flex:none}
-.row .seg{flex:1}.seg svg{width:20px;height:20px;display:block;margin:auto}
-.dot{width:32px;height:32px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(60,40,80,.14)}
-.dot:disabled{opacity:.3;cursor:default}
-.add{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;text-align:left}
-.add b{display:block;font-weight:700}.add small{color:var(--soft);font-size:13.5px;font-weight:600}
-.add>span:first-child{flex:1}.add .p{color:var(--soft);font-variant-numeric:tabular-nums;font-size:14px}
-.sws{width:44px;height:26px;border-radius:99px;background:#DDD3C4;position:relative;flex:none;transition:background .2s}
-.sws::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
-[aria-pressed=true]>.sws,[aria-checked=true]>.sws{background:var(--peri)}
-[aria-checked=true]>.sws::after{transform:translateX(18px)}
-.sub{padding:2px 0 10px}
-details{border-top:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font:500 17px var(--disp);list-style:none;display:flex;justify-content:space-between}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:22px;line-height:1;color:var(--soft)}
-details[open] summary::after{content:"\2212"}
-dl{margin:12px 0 0}dt{font-weight:800;margin-top:12px}dd{margin:2px 0 0;color:var(--soft);font-size:14.5px}
-.foot{border-top:1px solid var(--line);padding:14px 28px calc(18px + env(safe-area-inset-bottom));background:var(--paper)}
-.lines{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
-.lines span:nth-child(even){text-align:right}.lines .save{color:#3F7D5C}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 12px}
-.tot span{font:500 17px var(--disp)}.tot strong{font:500 29px/1 var(--disp);font-variant-numeric:tabular-nums}
-.act{display:flex;gap:8px}
-.cta{flex:1;display:grid;place-items:center;height:52px;border-radius:16px;background:var(--peri);color:#fff;font:500 17px var(--disp);text-decoration:none;transition:background .2s}
-.cta:hover{background:var(--peri-d)}
-.ico{width:52px;height:52px;border-radius:16px;border:1.5px solid var(--line);display:grid;place-items:center;background:#fff}
-.ico svg{width:21px;height:21px}
-.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,12px);background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+h1,h2,h3,p{margin:0}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px}
+.top img{height:34px;width:auto;display:block}
+h1{font:500 17px var(--disp);color:var(--ink)}
+/* 3D window. On mobile it scrolls with the page, so it never covers a control. On desktop it stays pinned beside the controls (see below). */
+.stage{position:relative;height:39vh;height:clamp(270px,39svh,420px);overflow:hidden;background:#F6EEE1;box-shadow:0 8px 20px -10px rgba(80,58,40,.28)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px;transition:opacity .17s ease}
+#gl.swap{opacity:0}#gl.drag{cursor:grabbing}#gl.pick{cursor:pointer}
+.tag{position:absolute;left:16px;top:12px;pointer-events:none;line-height:1.25}
+.tag b{display:block;font:500 17px/1.2 var(--disp)}.tag span{font-size:14px;color:var(--soft)}
+.reset{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,254,251,.9);box-shadow:0 4px 14px rgba(80,58,40,.12)}
+.reset svg{width:20px;height:20px}
+.cams{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;padding:3px;border-radius:99px;background:rgba(255,254,251,.9);box-shadow:0 4px 14px rgba(80,58,40,.12)}
+.cams button{min-height:44px;padding:0 15px;border-radius:99px;font-weight:700;font-size:14px;color:var(--soft);white-space:nowrap}
+.cams button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dragtip{position:absolute;right:64px;top:16px;padding:7px 13px;border-radius:99px;background:rgba(55,44,69,.78);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.dragtip.off{opacity:0}
+.load{position:absolute;inset:0;display:grid;place-items:center;background:#F6EEE1;transition:opacity .6s;text-align:center;padding:24px;color:var(--soft)}
+.load.off{opacity:0;pointer-events:none}.load b{display:block;font:500 20px var(--disp);color:var(--ink);margin-bottom:4px}
+/* control stack */
+.cards{display:grid;gap:12px;padding:12px 16px 0}
+.cards>*{min-width:0}
+.card{background:var(--paper);border-radius:22px;padding:15px 16px 16px;box-shadow:0 1px 0 #fff inset,0 4px 16px rgba(110,84,52,.07)}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+h2,.h label{font:500 18px/1.25 var(--disp)}
+h3{font:500 16px/1.25 var(--disp)}
+.note{font-size:14px;color:var(--soft)}.h .note{text-align:right}
+.tick{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--ink);display:none;place-items:center}
+.tick svg{width:12px;height:12px}[aria-pressed=true]>.tick{display:grid}
+/* product colour */
+.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gear button{position:relative;min-height:66px;border-radius:16px;padding:8px 8px 9px;display:flex;align-items:flex-end;text-align:left;font-weight:800;font-size:14px;line-height:1.15;color:#2B2138;box-shadow:inset 0 0 0 1px rgba(60,40,80,.1)}
+.gear em{font-style:normal;width:min-content}
+.gear button[aria-pressed=true],.dots button[aria-pressed=true] i{box-shadow:0 0 0 2.5px var(--paper),0 0 0 5px var(--ink)}
+/* name */
+.name{width:100%;height:54px;border:1.5px solid #D9CCB8;border-radius:16px;background:#fff;padding:0 16px;font:500 23px var(--disp);letter-spacing:.09em;text-transform:uppercase}
+.name:focus{outline:0;border-color:var(--peri);box-shadow:0 0 0 4px rgba(90,111,186,.18)}
+.name::placeholder{color:#8E8497;text-transform:none;letter-spacing:0;font-weight:400}
+/* On Collar / On Leash and size */
+.swap{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:99px;background:#F1E9DC}
+.swap button{min-height:48px;border-radius:99px;font:500 17px var(--disp);color:var(--soft)}
+.swap button[aria-pressed=true]{background:var(--peri);color:#fff;box-shadow:0 3px 10px rgba(74,94,166,.3)}
+.size{display:flex;align-items:center;gap:12px;margin-top:14px}
+.size>span{font:500 16px var(--disp);flex:none}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;flex:1}
+.chips button{min-height:44px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:800;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+/* letter and charm colours */
+.dots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.dots button{display:grid;justify-items:center;gap:7px;padding:6px 0 2px;font-size:14px;font-weight:700;border-radius:14px}
+.dots i{display:block;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(60,40,80,.14);transition:box-shadow .15s}
+.dots.sm{margin-top:12px}.dots.sm i{width:36px;height:36px}
+.beads{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.bead{width:44px;height:44px;border-radius:14px;font:600 20px var(--disp);display:grid;place-items:center;color:#3F3350;box-shadow:inset 0 -2px 0 rgba(60,40,80,.1)}
+.tip{margin-top:8px;font-size:14px;color:var(--soft)}
+.shapes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.shapes button{min-height:66px;border-radius:15px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;justify-items:center;align-content:center;gap:4px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.shapes svg{width:26px;height:26px;color:#8175A0}
+.shapes button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink);background:#F6F2FB}.shapes button[aria-pressed=true] svg{color:var(--ink)}
+.side+.side{margin-top:20px;padding-top:18px;border-top:1.5px solid var(--line)}
+.side .h{margin-bottom:9px}
+/* bundle */
+.bundle{background:var(--mint)}
+.bundle .h{align-items:center;margin-bottom:4px}.bundle h2{font-size:23px}
+.save{flex:none;padding:7px 13px;border-radius:99px;font-weight:800;font-size:14.5px;background:#fff;color:var(--mint-d);white-space:nowrap}
+.save.on{background:var(--mint-d);color:#fff}.save.pop{animation:pop .35s ease}
+@keyframes pop{45%{transform:scale(1.12)}}
+.items{display:grid;gap:10px;margin-top:12px}
+.item{background:var(--paper);border-radius:18px;box-shadow:inset 0 0 0 1.5px #C6E2CB}
+.item.on{box-shadow:inset 0 0 0 2.5px var(--mint-d)}
+.pick{display:flex;align-items:center;gap:13px;width:100%;padding:10px 14px 10px 10px;text-align:left;border-radius:18px;min-height:84px}
+.pick img{width:64px;height:64px;border-radius:13px;object-fit:cover;flex:none;background:#F1E9DC}
+.pick>span:not(.box){flex:1;min-width:0}.pick b{display:block;font:500 18px/1.25 var(--disp)}
+.pick .p{white-space:nowrap;font-weight:700;font-size:15px}.pick .off{color:var(--mint-d);font-size:14px;font-weight:800;margin-left:8px;white-space:nowrap}
+.box{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #A9C9B0;background:#fff}.box svg{width:16px;height:16px;opacity:0}
+.item.on .box{background:var(--mint-d);box-shadow:none}.item.on .box svg{opacity:1}
+.sub{padding:0 14px 14px}.sub .dots,.sub .size{margin-top:0}
+/* summary */
+.lines{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.lines li{display:flex;justify-content:space-between;gap:16px;font-size:15px}.lines b{display:block;font-weight:800}.lines small{display:block;font-size:14px;color:var(--soft);line-height:1.35}
+.lines .n{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.lines .sum{padding-top:10px;border-top:1.5px solid var(--line)}.lines .less{color:var(--mint-d)}.lines .less b,.lines .less .n{font-weight:800}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:14px 0 4px;padding-top:14px;border-top:1.5px solid var(--line)}
+.tot h3{font-size:18px}.tot .save{display:inline-block;margin-top:6px}
+.big{text-align:right}.big s,.bar s{color:var(--soft);font-weight:700;font-size:15px}.big strong{display:block;font:500 32px/1.1 var(--disp);white-space:nowrap}
+.cta{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:18px;font:500 18px var(--disp);text-decoration:none;transition:background .2s}
+.cta.a{background:var(--peri);color:#fff;margin-top:14px}.cta.a:hover{background:var(--peri-d)}
+.cta.w{background:#fff;color:#14532F;box-shadow:inset 0 0 0 2px #2FB565;margin-top:10px}.cta.w:hover{background:#F0FAF3}.cta.w svg{width:23px;height:23px;color:#1FA855}
+.link{display:block;margin:8px auto 0;min-height:44px;padding:0 14px;font-weight:700;font-size:15px;color:var(--peri-d);text-decoration:underline;text-underline-offset:3px}
+/* sticky mobile total */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 16px calc(9px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -6px 20px rgba(80,58,40,.1);transition:transform .25s,visibility .25s}
+.bar.off{transform:translateY(110%);visibility:hidden}
+.bar strong{font:500 23px/1.1 var(--disp);white-space:nowrap;margin-right:6px}.bar small{display:block;font-size:13px;line-height:1.3;color:var(--soft)}.bar small.g{color:var(--mint-d);font-weight:800}
+.bar .cta{width:auto;min-height:48px;margin:0;padding:0 24px;border-radius:16px}
+/* cart confirmation */
+dialog{border:0;padding:0;color:inherit;background:var(--paper);width:100%;max-width:460px;border-radius:26px 26px 0 0;margin:auto auto 0;max-height:90vh;max-height:90dvh;overflow:auto;box-shadow:0 -10px 50px rgba(55,44,69,.3)}
+dialog::backdrop{background:rgba(55,44,69,.45)}
+dialog[open]{animation:rise .28s ease}@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sheet{padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{outline:0;font-size:22px;margin-bottom:12px}.sheet img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:18px;background:#F6EEE1;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:1180px) and (min-width:901px){.app{grid-template-columns:minmax(0,1fr) 360px}.scroll{padding:24px 20px 10px}.foot{padding-left:20px;padding-right:20px}.pills button{padding:9px 12px}}
-@media (max-width:900px){
- html,body{height:auto}.app{display:block;height:auto}
- .stage{position:sticky;top:0;height:52vh;height:52svh;min-height:300px;z-index:2;box-shadow:0 8px 24px rgba(80,58,40,.10)}
- .brand{left:14px;top:12px}.brand img{height:32px}
- .tools{right:10px;top:10px;gap:6px}.tool{width:40px;height:40px;padding:0;justify-content:center}.tool span{display:none}
- .cams{bottom:10px}.pills{padding:4px;gap:0}.pills button{padding:8px 11px;font-size:13px}
- .panel{border-left:0}.scroll{overflow:visible;padding:22px 18px 8px}
- .foot{position:sticky;bottom:0;z-index:3;padding:10px 18px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(80,58,40,.08)}
- .lines{display:none}.tot{margin:0 0 8px}.tot strong{font-size:24px}.cta,.ico{height:46px}
+@media (max-width:959px){
+ .top{height:48px}.cards{max-width:620px;margin:0 auto;gap:10px;padding-top:10px}
+ .design .card{padding:12px 16px 13px}.design .h{margin-bottom:8px}.gear button{min-height:64px}.gear .tick{top:3px;right:4px;width:18px;height:18px}.name{height:50px}.size{margin-top:11px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:959px) and (max-height:520px){.stage{height:74vh}}
+@media (max-width:359px){.bar s{display:none}.bar .cta{padding:0 18px}.big strong{font-size:27px}.card{padding-left:12px;padding-right:12px}.tot .save{padding:6px 10px;font-size:13px}}
+@media (min-width:960px){
+ body{padding-bottom:40px}
+ .top,.app{max-width:1360px;margin:0 auto;padding-left:32px;padding-right:32px}.top{height:76px}.top img{height:44px}h1{font-size:21px}
+ .app{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto 1fr;column-gap:28px}
+ .design{display:contents}
+ .stage{position:sticky;grid-column:1;grid-row:1/3;top:20px;height:calc(100vh - 100px);max-height:860px;min-height:460px;border-radius:30px;box-shadow:0 10px 34px rgba(110,84,52,.12);align-self:start}
+ .cards{grid-column:2;padding:0;gap:16px}.rest{margin-top:16px;align-self:start}
+ .card{padding:20px 22px 22px}
+ .tag{left:26px;top:22px}.tag b{font-size:22px}.tag span{font-size:15px}.reset{right:20px;top:20px}.cams{bottom:22px}.cams button{padding:0 20px;font-size:15px}.dragtip{right:74px;top:26px}
+ .bar{display:none}.toast{bottom:32px}
+ dialog{margin:auto;border-radius:26px}.sheet{padding:26px}
+ .gear button{transition:transform .15s}.gear button:hover{transform:translateY(-2px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-  <main class="stage" id="stage">
-    <canvas id="gl" tabindex="0" role="img" aria-label="Live 3D preview of your Pawstel collar. Drag or use the arrow keys to turn it."></canvas>
-    <div class="load" id="load"><div><b>Setting up the studio</b><span id="loadmsg">Placing lights and moulding your charms.</span></div></div>
-    <div class="brand"><img id="logo" alt="Pawstel" width="560" height="186"></div>
-    <div class="tools">
-      <button class="tool" id="spin" aria-pressed="false" aria-label="Turntable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 3v4.5h-4.5"/></svg><span>Turntable</span></button>
-      <button class="tool" id="reset" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Reset view</span></button>
-    </div>
-    <div class="pills cams" id="cams" role="group" aria-label="Camera"></div>
-  </main>
-
-  <aside class="panel" aria-label="Design controls">
-    <div class="scroll">
-      <h1>Design your Classic Collar</h1>
-      <p class="lead">Waterproof matte silicone, moulded in one colour.</p>
-      <div class="looks" id="looks" role="group" aria-label="Signature looks"></div>
-
-      <section>
-        <div class="h"><h2><label for="name">Name</label></h2><span id="count"></span></div>
-        <input class="name" id="name" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your pup">
-        <div class="beads" id="beads"></div>
-        <p class="hint">Tap a letter here or on the collar to change its colour.</p>
-      </section>
-
-      <section>
-        <div class="h"><h2>Charm colour</h2><span id="charmLbl"></span></div>
-        <div class="sw" id="charmCols" role="group" aria-label="Charm colour"></div>
-      </section>
-
-      <section>
-        <div class="h"><h2>Shape charms</h2><span>AED 5 each</span></div>
-        <div class="row"><span>Left</span><div class="seg" id="shL" role="group" aria-label="Left shape"></div><button class="dot" id="dotL" aria-label="Change left shape colour"></button></div>
-        <div class="row"><span>Right</span><div class="seg" id="shR" role="group" aria-label="Right shape"></div><button class="dot" id="dotR" aria-label="Change right shape colour"></button></div>
-      </section>
-
-      <section>
-        <div class="h"><h2>Collar colour</h2></div>
-        <div class="gear" id="gear" role="group" aria-label="Collar colour"></div>
-      </section>
-
-      <section>
-        <div class="h"><h2>Size</h2><span id="sizeLbl"></span></div>
-        <div class="seg" id="sizes" role="group" aria-label="Size"></div>
-      </section>
-
-      <section>
-        <div class="h"><h2>Complete the set</h2></div>
-        <button class="add" id="aLeash" role="switch"><span><b>Matching leash</b><small>Satin silver snap hook</small></span><span class="p">AED 79</span><i class="sws"></i></button>
-        <div class="sub" id="placeBox" hidden><div class="seg" id="place" role="group" aria-label="Where the name goes"></div></div>
-        <button class="add" id="aHarness" role="switch"><span><b>Step-in harness</b><small>Colour-matched, fully adjustable</small></span><span class="p">AED 130</span><i class="sws"></i></button>
-        <button class="add" id="aHolder" role="switch"><span><b>Squishy bone poop bag holder</b><small>Includes 2 free charms</small></span><span class="p">AED 59</span><i class="sws"></i></button>
-        <div class="sub" id="holderBox" hidden><div class="gear" id="holderCols" role="group" aria-label="Holder colour"></div></div>
-      </section>
-
-      <section>
-        <div class="h"><h2>Studio lighting</h2></div>
-        <div class="seg" id="lights" role="group" aria-label="Studio lighting"></div>
-        <div class="h" style="margin-top:18px"><h2>Surface</h2></div>
-        <div class="seg" id="surface" role="group" aria-label="Surface"></div>
-      </section>
-
-      <details>
-        <summary>What's upgraded</summary>
-        <dl>
-          <dt>Geometry from the real product</dt><dd>Buckle, slider, D-ring and rivets were re-measured from the product close-ups. The strap is now one continuous ribbon that wraps the buckle bar, doubles back through the slider and lifts over the D-ring.</dd>
-          <dt>Charms that hug the strap</dt><dd>The original traced letter outlines, rebuilt with rounder moulded edges, bent to the strap radius and spaced by their actual silhouettes.</dd>
-          <dt>Matte silicone</dt><dd>Physically based material with soft sheen, a fine moulded grain and uneven roughness, with colour calibrated so the pastels match their swatches.</dd>
-          <dt>Recessed Pawstel mark</dt><dd>The official logo is pressed into the buckle face with its own relief and edge shading.</dd>
-          <dt>Studio light and shadow</dt><dd>Three purpose-built softbox environments, real shadows that soften with distance, and a seamless curved backdrop. The previous model had no shadow casting.</dd>
-          <dt>Waterproof view</dt><dd>Refractive water beads settle on the strap, charms and buckle.</dd>
-          <dt>Studio controls</dt><dd>Four camera positions, three lighting set-ups, a turntable and high-resolution picture export.</dd>
-        </dl>
-      </details>
+<header class="top"><img id="logo" alt="Pawstel" width="560" height="186"><h1>3D Design Studio</h1></header>
+<main class="app">
+  <div class="design">
+    <!-- 1. 3D window -->
+    <div class="stage" id="stage">
+      <canvas id="gl" tabindex="0" role="img" aria-label="Live 3D preview of your design. Drag or use the arrow keys to turn it."></canvas>
+      <div class="tag"><b id="tagName"></b><span id="tagCol"></span></div>
+      <div class="dragtip" id="dragtip">Drag to rotate</div>
+      <button class="reset" id="reset" type="button" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 3v4.5h4.5"/></svg></button>
+      <div class="cams" id="cams" role="group" aria-label="Camera angle"></div>
+      <div class="load" id="load"><div><b>Setting up your studio</b><span id="loadmsg">Moulding the collar and charms.</span></div></div>
     </div>
 
-    <div class="foot">
-      <div class="lines" id="lines"></div>
-      <div class="tot"><span>Total</span><strong id="total" aria-live="polite"></strong></div>
-      <div class="act">
-        <a class="cta" id="order" target="_blank" rel="noopener">Order on WhatsApp</a>
-        <button class="ico" id="link" aria-label="Copy a link to this design" title="Copy design link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg></button>
-        <button class="ico" id="shot" aria-label="Save a picture" title="Save a picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-      </div>
+    <div class="cards">
+      <!-- 2. Product colour -->
+      <section class="card" aria-labelledby="gearT"><div class="h"><h2 id="gearT">Collar colour</h2></div><div class="gear" id="gear" role="group" aria-labelledby="gearT"></div></section>
+      <!-- 3. Name -->
+      <section class="card"><div class="h"><label for="name">Type Name</label><span class="note" id="count"></span></div>
+        <input class="name" id="name" maxlength="24" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type Name..." aria-describedby="count"></section>
+      <!-- 4. On Collar / On Leash -->
+      <section class="card" aria-label="Where the name goes"><div class="swap" id="place" role="group" aria-label="Put the name on"></div><div id="sizeMain"><div class="size" id="sizeRow"><span id="sizeT">Size</span><div class="chips" id="sizes" role="group" aria-labelledby="sizeT"></div></div></div></section>
+      <!-- 5. Letter colours and shape charms -->
+      <section class="card" aria-labelledby="letT"><div class="h"><h2 id="letT">Letter colours</h2><span class="note">AED 5 per letter</span></div>
+        <div class="dots" id="charmCols" role="group" aria-labelledby="letT"></div>
+        <div class="beads" id="beads"></div><p class="tip" id="beadTip">Tap a letter to change just that one.</p></section>
+      <section class="card" aria-label="Shape charms">
+        <div class="side"><div class="h"><h2 id="shLT">Charm before name</h2><span class="note">AED 5</span></div><div class="shapes" id="shL" role="group" aria-labelledby="shLT"></div><div class="dots sm" id="colL" role="group" aria-label="Colour of the charm before the name"></div></div>
+        <div class="side"><div class="h"><h2 id="shRT">Charm after name</h2><span class="note">AED 5</span></div><div class="shapes" id="shR" role="group" aria-labelledby="shRT"></div><div class="dots sm" id="colR" role="group" aria-label="Colour of the charm after the name"></div></div>
+      </section>
     </div>
-  </aside>
-</div>
+  </div>
+
+  <div class="cards rest">
+    <!-- 6. Bundle up! -->
+    <section class="card bundle" aria-labelledby="bunT"><div class="h"><h2 id="bunT">Bundle up!</h2><span class="save" id="savePill" role="status"></span></div>
+      <p class="note">Matching colour, better price together.</p>
+      <div class="items" id="items"></div></section>
+    <!-- 7. Summary and checkout -->
+    <section class="card" id="summary" aria-labelledby="sumT"><div class="h"><h2 id="sumT">Your design</h2></div>
+      <div id="sum"></div>
+      <button class="cta a" type="button" data-add>Add to Cart</button>
+      <a class="cta w" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.180-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.13-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.960-.14.160-.28.180-.53.060a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.16.040-.3-.020-.42l-.760-1.820c-.2-.48-.4-.41-.55-.420h-.47c-.16 0-.42.060-.64.3-.22.25-.84.820-.84 2s.86 2.320.98 2.480c.12.160 1.700 2.590 4.100 3.630 1.530.660 2.120.710 2.890.6.460-.070 1.430-.580 1.630-1.150.2-.560.2-1.040.14-1.140-.060-.1-.22-.160-.47-.280z"/></svg>Order via WhatsApp</a>
+      <button class="link" id="link" type="button">Copy a link to this design</button></section>
+  </div>
+</main>
+
+<div class="bar" id="bar" role="region" aria-label="Order total"><div id="barTot"></div><button class="cta a" type="button" data-add>Add to Cart</button></div>
+<dialog id="cart" aria-labelledby="cartT"><div class="sheet"><h2 id="cartT" tabindex="-1" autofocus>Added to your cart</h2><img id="cartImg" alt="Your Pawstel design"><div id="cartSum"></div>
+  <p class="tip">This is a design preview, so nothing has been ordered yet.</p>
+  <button class="cta a" type="button" id="cartClose">Keep designing</button><a class="cta w" data-wa target="_blank" rel="noopener">Order via WhatsApp</a></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -230,26 +222,24 @@ function pawPads(o) {
     return pts;
   });
 }
-const GEAR = [["Cornflower Blue", "#8A93D2"], ["Lilac Dream", "#B39CCB"], ["Sunshine Yellow", "#EEC632"]];
-const CHARM = [["Lilac", "#C9BBE8"], ["Baby Blue", "#B5D9F3"], ["Baby Pink", "#EDB3C2"], ["Butter Yellow", "#F4E5AA"], ["Cream White", "#FAF4E8"]];
-const HOLD = [["Light Blue", "#9FCDF0"], ["Pastel Green", "#BFE0A8"], ["Lilac Dream", "#C9B6EA"]];
+const GEAR = [["Cornflower Blue", "#8A93D2"], ["Sunshine Yellow", "#EEC632"], ["Lilac Dream", "#B39CCB"]];
+const CHARM = [["Butter Yellow", "#F4E5AA", "Butter"], ["Baby Pink", "#EDB3C2", "Blush"], ["Baby Blue", "#B5D9F3", "Sky"], ["Lilac", "#C9BBE8", "Lilac"]];
+const HOLD = [["Pastel Green", "#BFE0A8", "Pastel Green"], ["Light Blue", "#9FCDF0", "Light Blue"], ["Lilac Dream", "#C9B6EA", "Lilac"]];
 const HEX = Object.fromEntries(GEAR.concat(CHARM)), HOLD_HEX = Object.fromEntries(HOLD);
-const RAINBOW = ["Baby Pink", "Butter Yellow", "Baby Blue", "Lilac"], CYCLE = CHARM.map(c => c[0]);
-const SIZES = ["XS", "S", "M", "L", "XL"], SHAPES = ["", "paw", "heart", "flower", "star"], MAX = 10;
-const LIGHTS = [["softbox", "Softbox"], ["morning", "Dubai Morning"], ["golden", "Golden Hour"]];
-const CAMS = [["hero", "3/4 Studio"], ["front", "Front Name"], ["buckle", "Buckle"], ["top", "Top Flat-Lay"]];
-const LOOKS = [
-  { name: "TEDY",  collar: "Cornflower Blue", col: "Butter Yellow", L: "", R: "star", rc: "Baby Blue" },
-  { name: "MOCHI", collar: "Lilac Dream",     col: "Baby Pink",     L: "", R: "flower", rc: "Baby Pink" },
-  { name: "MAX",   collar: "Sunshine Yellow", col: "Lilac",         L: "", R: "paw",  rc: "Lilac" }];
+const SHORT = Object.fromEntries(CHARM.map(c => [c[0], c[2]])), HOLD_SHORT = Object.fromEntries(HOLD.map(c => [c[0], c[2]]));
+const RAINBOW = ["Baby Pink", "Butter Yellow", "Baby Blue", "Lilac"], CYCLE = ["Lilac", "Baby Blue", "Baby Pink", "Butter Yellow"];
+const SIZES = ["XS", "S", "M", "L", "XL"], SHAPES = ["", "flower", "star", "heart", "paw"], MAX = 10;
 /* Prices and bundles: same figures as the shop's pricing.js. units = [collar, leash, harness, holder] */
-const SINGLE = [105, 79, 130, 59], UNIT = ["Classic Collar", "Classic Leash", "Step-in Harness", "Poop Bag Holder"], LETTER = 5;
-const BUNDLES = [["Ultimate Full Set", [1,1,1,1], 335], ["Trio: collar, leash, harness", [1,1,1,0], 290], ["Harness, leash, holder trio", [0,1,1,1], 239], ["Collar, leash, holder trio", [1,1,0,1], 209], ["Duo: harness, leash", [0,1,1,0], 195], ["Duo: collar, leash", [1,1,0,0], 160], ["Leash, holder duo", [0,1,0,1], 129]];
+const SINGLE = [105, 79, 130, 59], UNIT = ["Classic Collar", "Classic Leash", "Classic Dog Harness", "Poop Bag Holder"], LETTER = 5, FREE_FROM = 150, DELIVERY = 20;
+const BUNDLES = [["Ultimate Full Set", [1,1,1,1], 335], ["Collar, Harness & Leash Trio", [1,1,1,0], 290], ["Harness, Leash & Holder Trio", [0,1,1,1], 239], ["Collar, Leash & Holder Trio", [1,1,0,1], 209], ["Harness & Leash Duo", [0,1,1,0], 195], ["Collar & Leash Duo", [1,1,0,0], 160], ["Leash & Holder Duo", [0,1,0,1], 129]];
 
-const state = { name: "TEDY", letters: [], mode: "Butter Yellow", collar: "Cornflower Blue", size: "M", L: "", Lc: "Butter Yellow", R: "star", Rc: "Baby Blue",
-  leash: false, harness: false, holder: false, holderCol: "Light Blue", place: "collar", light: "softbox", wet: false, cam: "hero", spin: false };
+/* place = the main product, and where the name goes. pair = the other half (leash when the collar is main, collar when the leash is main). */
+const state = { name: "TEDY", letters: [], mode: "Butter Yellow", collar: "Cornflower Blue", size: "M", L: "", Lc: "Baby Pink", R: "star", Rc: "Baby Blue",
+  place: "collar", pair: false, harness: false, holder: false, holderCol: "Pastel Green", light: "softbox", wet: false, spin: false, cam: "hero", camTick: 0 };
 const subs = [], $ = id => document.getElementById(id);
 const clean = s => String(s || "").normalize("NFD").toUpperCase().replace(/[^A-Z]/g, "").slice(0, MAX);
+const homeCam = () => state.place === "leash" ? "front" : "hero";
+const hasExtras = () => state.pair || state.harness || state.holder;
 function seq() {
   const a = []; if (state.L) a.push({ id: state.L, col: state.Lc, key: "L" });
   state.name.split("").forEach((ch, i) => a.push({ id: ch, col: state.letters[i], key: i }));
@@ -262,87 +252,138 @@ function cycle(key) {
   else { state.letters[key] = nx(state.letters[key]); state.mode = "custom"; }
   emit();
 }
-function price() {
-  const u = [1, +state.leash, +state.harness, +state.holder], full = u.reduce((n, v, i) => n + v * SINGLE[i], 0);
-  let best = { t: full, b: null };
+/* Exactly one collar or one leash is the main product, so neither can be counted twice. */
+const unitsOf = s => [+(s.place === "collar" || s.pair), +(s.place === "leash" || s.pair), +s.harness, +s.holder];
+function bestPrice(u) {
+  const full = u.reduce((n, v, i) => n + v * SINGLE[i], 0); let best = { t: full, b: null };
   BUNDLES.forEach(b => { if (b[1].every((v, i) => v <= u[i])) { const t = b[2] + u.reduce((n, v, i) => n + (v - b[1][i]) * SINGLE[i], 0); if (t < best.t) best = { t, b }; } });
-  const n = seq().length, sets = state.leash && state.place === "both" ? 2 : 1, lines = [];
-  if (best.b) lines.push([best.b[0], best.b[2]]);
-  u.forEach((v, i) => { if (v && !(best.b && best.b[1][i])) lines.push([UNIT[i], SINGLE[i]]); });
-  if (n) lines.push([(sets === 2 ? "Charms × " + n + ", on collar and leash" : "Charms × " + n), n * sets * LETTER]);
-  return { lines, total: best.t + n * sets * LETTER, save: full - best.t };
+  return { full, total: best.t, save: full - best.t, name: best.b ? best.b[0] : "" };
+}
+function price() {
+  const u = unitsOf(state), p = bestPrice(u), n = seq().length, charms = n * LETTER;
+  return { units: u, n, charms, full: p.full + charms, total: p.total + charms, save: p.save, bundle: p.name };
+}
+/* what the bundle takes off if this item is added now */
+function extraSave(i) { const u = unitsOf(state); if (u[i]) return 0; const a = bestPrice(u).save; u[i] = 1; return bestPrice(u).save - a; }
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : "None", aed = n => "AED " + n;
+const letterText = () => !state.name ? "" : state.mode === "rainbow" ? "Rainbow" : state.mode === "custom" ? state.name.split("").map((c, i) => c + " " + SHORT[state.letters[i]]).join(", ") : SHORT[state.mode];
+function items() {                                           // one row per product, main product first
+  const s = state, u = unitsOf(s), order = s.place === "leash" ? [1, 0, 2, 3] : [0, 1, 2, 3];
+  return order.filter(i => u[i]).map(i => ({ i, name: UNIT[i], price: SINGLE[i], detail: i === 3 ? HOLD_SHORT[s.holderCol] : s.collar + (i === 0 ? ", size " + s.size : "") }));
 }
 function describe() {
-  const s = state, p = price(), sh = (k, c) => k ? k + " (" + c + ")" : "none", o = ["Hi Pawstel! I designed this in the 3D Studio:", "",
-    "Collar: " + s.collar + ", size " + s.size, "Name: " + (s.name || "no name") + (s.name ? " (" + s.letters.join(", ") + ")" : ""),
-    "Left shape: " + sh(s.L, s.Lc), "Right shape: " + sh(s.R, s.Rc)];
-  if (s.leash) o.push("Leash: " + s.collar + ", name on " + (s.place === "both" ? "collar and leash" : s.place));
-  if (s.harness) o.push("Step-in harness: " + s.collar);
-  if (s.holder) o.push("Poop bag holder: " + s.holderCol);
-  return o.concat("", "Total shown: AED " + p.total).join("\n");
+  const s = state, p = price(), it = items(), sh = (k, c) => k ? cap(k) + " (" + SHORT[c] + ")" : "None";
+  const o = ["Hi Pawstel! I designed this in the 3D Design Studio:", "", "Main item: " + it[0].name + " (" + aed(it[0].price) + ")", "Colour: " + s.collar];
+  if (s.place === "collar") o.push("Size: " + s.size);
+  o.push("Name: " + (s.name || "No name") + (p.n ? " (on the " + s.place + ")" : ""));
+  if (s.name) o.push("Letter colours: " + letterText());
+  o.push("Charm before name: " + sh(s.L, s.Lc), "Charm after name: " + sh(s.R, s.Rc));
+  if (it.length > 1) { o.push("", "Bundle items:"); it.slice(1).forEach(x => o.push("- " + x.name + ", " + x.detail + " (" + aed(x.price) + ")")); }
+  o.push("");
+  if (p.n) o.push("Charms: " + p.n + " x " + aed(LETTER) + " = " + aed(p.charms));
+  if (p.save) o.push("Original price: " + aed(p.full), "Bundle discount (" + p.bundle + "): -" + aed(p.save));
+  o.push("Final total: " + aed(p.total), p.total < FREE_FROM ? "Delivery: " + aed(DELIVERY) + " (not included above)" : "Delivery: Free");
+  return o.join("\n");
 }
-/* shareable design link */
-const FIELDS = ["name", "mode", "collar", "size", "L", "Lc", "R", "Rc", "holderCol", "place", "light"], FLAGS = ["leash", "harness", "holder", "wet"];
+/* Same item shape that the live studio sends to pawstel.ae, where the shop's bag prices it with pricing.js. */
+function cartItem() {
+  const s = state, p = price(), kinds = ["collar", "leash", "harness", "holder"], ascii = c => c.id.length > 1 ? "[" + c.id + " " + SHORT[c.col] + "]" : c.id + " " + SHORT[c.col];
+  return { id: "custom-3d-" + Date.now(), parts: items().map(x => Object.assign({ kind: kinds[x.i], charms: kinds[x.i] === s.place ? p.n : 0 }, x.i === 3 ? { color: s.holderCol } : {})),
+    color: s.collar, size: p.units[0] ? s.size : "", petName: s.name, letterStyle: s.mode === "rainbow" ? "Rainbow mix" : s.mode === "custom" ? "Custom mix" : s.mode, charmText: seq().map(ascii).join(", "), total: p.total, isCustom3D: true };
+}
+/* shareable design link. Links made by the earlier studio (leash=1, place=both) still open correctly. */
+const FIELDS = ["name", "mode", "collar", "size", "L", "Lc", "R", "Rc", "holderCol", "place"], FLAGS = ["pair", "harness", "holder"];
 function designURL() { const q = new URLSearchParams(); FIELDS.forEach(k => q.set(k, state[k])); FLAGS.forEach(k => state[k] && q.set(k, 1)); if (state.mode === "custom") q.set("cols", state.letters.map(c => CYCLE.indexOf(c)).join("")); return location.href.split(/[?#]/)[0] + "?" + q; }
 (function restore() {
-  const q = new URLSearchParams(location.search), ok = { collar: GEAR.map(c => c[0]), size: SIZES, L: SHAPES, R: SHAPES, Lc: CYCLE, Rc: CYCLE, holderCol: HOLD.map(c => c[0]), place: ["collar", "leash", "both"], light: LIGHTS.map(l => l[0]), mode: CYCLE.concat("rainbow", "custom"), cam: CAMS.map(c => c[0]) };
+  const q = new URLSearchParams(location.search), ok = { collar: GEAR.map(c => c[0]), size: SIZES, L: SHAPES, R: SHAPES, Lc: CYCLE, Rc: CYCLE, holderCol: HOLD.map(c => c[0]), place: ["collar", "leash"], mode: CYCLE.concat("rainbow", "custom") };
   Object.keys(ok).forEach(k => { if (q.has(k) && ok[k].includes(q.get(k))) state[k] = q.get(k); });
   if (q.has("name")) state.name = clean(q.get("name")); FLAGS.forEach(k => { if (q.has(k)) state[k] = q.get(k) === "1"; });
+  if (q.get("leash") === "1") state.pair = true;
   if (state.mode === "custom") state.letters = (q.get("cols") || "").split("").map(i => CYCLE[i]);
-  paint();
+  state.cam = homeCam(); paint();
 })();
 
-/* UI */
-const svgCache = {};
+/* ---------- UI ---------- */
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>', svgCache = {};
 function shapeSVG(id) {
-  if (!id) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>';
+  if (!id) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M6.200 17.800L17.800 6.200"/></svg>';
   if (svgCache[id]) return svgCache[id];
   const g = GLYPHS[id], all = id === "paw" ? [g[0]].concat(pawPads(g[0])) : g;
-  return svgCache[id] = '<svg viewBox="-.62 -.62 1.24 1.24"><path fill="currentColor" fill-rule="evenodd" d="' + all.map(r => "M" + r.map(p => p[0].toFixed(3) + " " + (-p[1]).toFixed(3)).join("L") + "Z").join("") + '"/></svg>';
+  return svgCache[id] = '<svg viewBox="-.62 -.62 1.24 1.24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + all.map(r => "M" + r.map(p => p[0].toFixed(3) + " " + (-p[1]).toFixed(3)).join("L") + "Z").join("") + '"/></svg>';
 }
 const synced = [];
-function group(id, items, get, set) {   // items: [value, html, label]
-  const host = $(id);
-  items.forEach(([v, html, label, style]) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = html; if (label) { b.setAttribute("aria-label", label); b.title = label; } if (style) b.style.background = style;
-    if (v === "rainbow") b.className = "rain"; b.onclick = () => { set(v); emit(); }; host.append(b); synced.push(() => b.setAttribute("aria-pressed", get() === v)); });
+function group(id, list, get, set) {                         // list: [value, html, background]
+  list.forEach(([v, html, bg]) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = html; if (bg) b.style.background = bg; b.onclick = () => { set(v); emit(); }; $(id).append(b); synced.push(() => b.setAttribute("aria-pressed", get() === v)); });
 }
-const cap = s => s ? s[0].toUpperCase() + s.slice(1) : "None", tile = c => [c[0], '<i style="background:' + c[1] + '"></i>' + c[0]];
-group("gear", GEAR.map(tile), () => state.collar, v => state.collar = v);
-group("holderCols", HOLD.map(tile), () => state.holderCol, v => state.holderCol = v);
-group("charmCols", CHARM.map(c => [c[0], "", c[0], c[1]]).concat([["rainbow", "", "Rainbow"]]), () => state.mode, v => { state.mode = v; paint(); if (v !== "rainbow" && v !== "custom") { if (state.R) state.Rc = state.Rc; } });
-group("shL", SHAPES.map(s => [s, shapeSVG(s), cap(s)]), () => state.L, v => state.L = v);
-group("shR", SHAPES.map(s => [s, shapeSVG(s), cap(s)]), () => state.R, v => state.R = v);
+const dot = (v, bg, label) => [v, '<i style="background:' + bg + '"></i>' + label];
+const charmDots = CHARM.map(c => dot(...c)), rain = dot("rainbow", "conic-gradient(#EDB3C2 0 25%,#F4E5AA 0 50%,#B5D9F3 0 75%,#C9BBE8 0)", "Rainbow");
+group("gear", GEAR.map(c => [c[0], "<em>" + c[0] + '</em><span class="tick">' + TICK + "</span>", c[1]]), () => state.collar, v => state.collar = v);
+group("place", [["collar", "On Collar"], ["leash", "On Leash"]], () => state.place, v => { if (v === state.place) return; state.place = v; state.cam = homeCam(); });
 group("sizes", SIZES.map(s => [s, s]), () => state.size, v => state.size = v);
-group("place", [["collar", "Name on collar"], ["leash", "On leash"], ["both", "Both"]], () => state.place, v => state.place = v);
-group("lights", LIGHTS, () => state.light, v => state.light = v);
-group("surface", [[false, "Dry Matte"], [true, "Waterproof Droplets"]], () => state.wet, v => state.wet = v);
-group("cams", CAMS, () => state.cam, v => { state.cam = v; state.camTick = (state.camTick || 0) + 1; });
-LOOKS.forEach(l => { const b = document.createElement("button"); b.type = "button"; b.className = "look"; b.innerHTML = '<i style="background:linear-gradient(90deg,' + HEX[l.collar] + " 50%," + HEX[l.col] + ' 50%)"></i>' + l.name;
-  b.onclick = () => { Object.assign(state, { name: l.name, collar: l.collar, mode: l.col, L: l.L, R: l.R, Rc: l.rc }); paint(); $("name").value = l.name; emit(); };
-  $("looks").append(b); synced.push(() => b.setAttribute("aria-pressed", state.name === l.name && state.collar === l.collar && state.mode === l.col)); });
-[["aLeash", "leash"], ["aHarness", "harness"], ["aHolder", "holder"]].forEach(([id, k]) => { $(id).onclick = () => { state[k] = !state[k]; if (!state.leash) state.place = "collar"; emit(); }; synced.push(() => $(id).setAttribute("aria-checked", state[k])); });
+group("charmCols", charmDots.concat([rain]), () => state.mode, v => { state.mode = v; paint(); });
+[["L", "shL", "colL"], ["R", "shR", "colR"]].forEach(([k, sh, col]) => {
+  group(sh, SHAPES.map(s => [s, shapeSVG(s) + cap(s)]), () => state[k], v => state[k] = v);
+  group(col, charmDots, () => state[k + "c"], v => state[k + "c"] = v); synced.push(() => $(col).hidden = !state[k]);
+});
+[["hero", "3/4"], ["front", "Front"], ["buckle", "Buckle"], ["set", "My set"]].forEach(([v, t]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { state.cam = v; state.camTick++; emit(); }; $("cams").append(b);
+  synced.push(() => { b.setAttribute("aria-pressed", state.cam === v); if (v === "buckle") b.textContent = state.place === "leash" ? "Hook" : "Buckle"; if (v === "set") b.hidden = !hasExtras(); }); });
+$("reset").onclick = () => { state.cam = homeCam(); state.camTick++; emit(); };
+/* bundle cards: the first one is always "the other half", so the main product is never offered again */
+const CARDS = [["pair", () => state.place === "leash" ? 0 : 1], ["harness", () => 2], ["holder", () => 3]], THUMB = ["collar", "leash", "harness", "holder"], ADD = ["Add Collar", "Add Leash", "Add Harness", "Add Holder"];
+CARDS.forEach(([k, idx]) => {
+  const d = document.createElement("div"); d.className = "item"; d.innerHTML = '<button class="pick" type="button"><img width="64" height="64" alt=""><span><b></b><span class="p"></span><span class="off"></span></span><span class="box">' + TICK + "</span></button>";
+  const b = d.firstChild, q = s => d.querySelector(s); b.onclick = () => { state[k] = !state[k]; if (state.cam === "set" && !hasExtras()) state.cam = homeCam(); emit(); }; $("items").append(d);
+  if (k !== "harness") { const s = document.createElement("div"); s.className = "sub"; s.id = k + "Sub"; d.append(s); }
+  synced.push(() => { const i = idx(), on = state[k], src = "thumbs/" + THUMB[i] + ".jpg", ex = extraSave(i); d.classList.toggle("on", on); b.setAttribute("aria-pressed", on); if (q("img").getAttribute("src") !== src) q("img").src = src;
+    q("b").textContent = ADD[i]; q(".p").textContent = aed(SINGLE[i]); q(".off").textContent = on ? "Added" : ex ? "Save " + aed(ex) : ""; });
+});
+{ const h = document.createElement("div"); h.className = "dots sm"; h.id = "holderCols"; h.setAttribute("role", "group"); h.setAttribute("aria-label", "Holder colour"); $("holderSub").append(h); group("holderCols", HOLD.map(c => dot(...c)), () => state.holderCol, v => state.holderCol = v); }
 $("name").value = state.name;
-$("name").oninput = e => { const v = clean(e.target.value); state.name = v; if (e.target.value !== v && !e.isComposing) e.target.value = v; paint(); emit(); };
-$("dotL").onclick = () => cycle("L"); $("dotR").onclick = () => cycle("R");
-$("spin").onclick = () => { state.spin = !state.spin; emit(); };
-$("reset").onclick = () => { state.cam = "hero"; state.spin = false; state.camTick = (state.camTick || 0) + 1; emit(); };
+$("name").oninput = e => { if (e.isComposing) return; const v = clean(e.target.value); state.name = v; if (e.target.value !== v) e.target.value = v; paint(); emit(); };
+$("name").addEventListener("compositionend", e => e.target.oninput({ target: e.target }));
+$("name").onkeydown = e => { if (e.key === "Enter") e.target.blur(); };
 let toastT; function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2200); }
 $("link").onclick = async () => { const u = designURL(); try { await navigator.clipboard.writeText(u); toast("Design link copied"); } catch (e) { window.prompt("Copy your design link", u); } };
-$("shot").onclick = () => { const u = PW.snapshot && PW.snapshot(); if (!u) return toast("The picture needs the 3D view"); const a = document.createElement("a"); a.href = u; a.download = "pawstel-" + (state.name || "collar").toLowerCase() + ".png"; a.click(); toast("Picture saved"); };
 $("logo").src = window.PAWSTEL_LOGO;
+{ const tip = $("dragtip"), off = () => tip.classList.add("off"); $("gl").addEventListener("pointerdown", off, { once: true }); $("gl").addEventListener("keydown", off, { once: true }); }
+
+/* ADD TO CART. Preview only: shows the confirmation sheet and sends nothing.
+   READY TO WIRE to pawstel.ae once approved. The shop already listens for this message and runs addStudioDesign():
+     if (window.parent !== window) window.parent.postMessage({ type: "PAWSTEL_ADD_TO_BAG", item: cartItem() }, "*");   */
+function addToCart() {
+  const u = PW.snapshot && PW.ready ? PW.snapshot(720) : ""; $("cartImg").hidden = !u; if (u) $("cartImg").src = u;
+  PW.lastCartItem = cartItem(); $("cart").showModal(); $("cart").scrollTop = 0;
+}
+document.querySelectorAll("[data-add]").forEach(b => b.onclick = addToCart);
+$("cartClose").onclick = () => $("cart").close(); $("cart").onclick = e => { if (e.target === $("cart")) $("cart").close(); };
+/* the sticky total steps aside once the real summary is on screen */
+if (window.IntersectionObserver) new IntersectionObserver(es => $("bar").classList.toggle("off", es[0].isIntersecting), { rootMargin: "0px 0px -90px 0px" }).observe($("sum"));
+
+function summaryHTML() {
+  const p = price(), li = (a, d, n, c) => '<li class="' + (c || "") + '"><span><b>' + a + "</b>" + (d ? "<small>" + d + "</small>" : "") + '</span><span class="n">' + n + "</span></li>";
+  const charms = [state.L && cap(state.L) + " before name (" + SHORT[state.Lc] + ")", state.name && state.name + " (" + letterText() + ")", state.R && cap(state.R) + (state.name ? " after name (" : " (") + SHORT[state.Rc] + ")"].filter(Boolean).join("<br>");
+  return '<ul class="lines">' + items().map((x, i) => li(x.name, x.detail, aed(x.price)) + (i || !p.n ? "" : li("Charms × " + p.n + " on " + state.place, charms, aed(p.charms)))).join("")
+    + (p.save ? li("Original price", "", aed(p.full), "sum") + li("Bundle discount", p.bundle, "−" + aed(p.save), "less") : "") + "</ul>"
+    + '<div class="tot"><div><h3>Final total</h3>' + (p.save ? '<span class="save on">Save ' + aed(p.save) + "!</span>" : "") + '</div><div class="big">' + (p.save ? "<s>" + aed(p.full) + "</s>" : "") + "<strong>" + aed(p.total) + "</strong></div></div>"
+    + '<p class="tip">Free delivery across the UAE on orders above AED 150.' + (p.total < FREE_FROM ? " Delivery on this order is AED " + DELIVERY + ", added at checkout." : " This order qualifies.") + "</p>";
+}
+let lastSave = 0;
 function render() {
   synced.forEach(f => f());
-  $("count").textContent = state.name.length + " of " + MAX;
-  $("charmLbl").textContent = state.mode === "custom" ? "Mixed" : cap(state.mode); $("sizeLbl").textContent = state.size === "XS" ? "Also fits cats" : "";
-  $("beads").replaceChildren(...seq().map(c => { const b = document.createElement("button"); b.type = "button"; b.className = "bead"; b.style.background = HEX[c.col]; b.setAttribute("aria-label", c.id + ", " + c.col + ". Change colour"); c.id.length > 1 ? b.innerHTML = shapeSVG(c.id) : b.textContent = c.id; b.onclick = () => cycle(c.key); return b; }));
-  [["dotL", "L"], ["dotR", "R"]].forEach(([id, k]) => { $(id).style.background = HEX[state[k + "c"]]; $(id).disabled = !state[k]; });
-  $("placeBox").hidden = !state.leash; $("holderBox").hidden = !state.holder; $("spin").setAttribute("aria-pressed", state.spin);
-  const p = price(); $("total").textContent = "AED " + p.total;
-  $("lines").innerHTML = p.lines.map(l => "<span>" + l[0] + "</span><span>AED " + l[1] + "</span>").join("") + (p.save ? '<span class="save">Bundle saving, already included</span><span class="save">AED ' + p.save + "</span>" : "");
-  $("order").href = "https://wa.me/971543444881?text=" + encodeURIComponent(describe());
+  const s = state, leash = s.place === "leash", p = price(), html = summaryHTML();
+  $("gearT").textContent = leash ? "Leash colour" : "Collar colour"; $("tagName").textContent = UNIT[leash ? 1 : 0]; $("tagCol").textContent = s.collar;
+  $("count").textContent = s.name.length ? s.name.length + " of " + MAX + " letters" : "A to Z, up to " + MAX;
+  const host = leash ? $("pairSub") : $("sizeMain"); if ($("sizeRow").parentNode !== host) host.append($("sizeRow"));   // the collar's size lives with the collar
+  $("sizeMain").hidden = leash; $("pairSub").hidden = !(leash && s.pair); $("holderSub").hidden = !s.holder;
+  $("beads").replaceChildren(...s.name.split("").map((ch, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "bead"; b.style.background = HEX[s.letters[i]]; b.textContent = ch; b.setAttribute("aria-label", "Letter " + ch + ", " + SHORT[s.letters[i]] + ". Change colour"); b.onclick = () => { cycle(i); $("beads").children[i].focus({ preventScroll: true }); }; return b; }));
+  $("beads").hidden = $("beadTip").hidden = !s.name;
+  const pill = $("savePill"); pill.textContent = p.save ? "Save " + aed(p.save) + "!" : "Add more to save"; pill.classList.toggle("on", !!p.save); if (p.save !== lastSave) { pill.classList.remove("pop"); void pill.offsetWidth; pill.classList.add("pop"); lastSave = p.save; }
+  $("sum").innerHTML = html; $("cartSum").innerHTML = html;
+  $("barTot").innerHTML = "<strong>" + aed(p.total) + "</strong>" + (p.save ? "<s>" + aed(p.full) + '</s><small class="g">You save ' + aed(p.save) + "</small>" : "<small>" + UNIT[leash ? 1 : 0] + (p.n ? " + " + p.n + (p.n > 1 ? " charms" : " charm") : "") + "</small>");
+  const wa = "https://wa.me/971543444881?text=" + encodeURIComponent(describe()); document.querySelectorAll("[data-wa]").forEach(a => a.href = wa);
 }
 function emit() { render(); subs.forEach(f => f(state)); }
-window.PW = { state, subs, seq, cycle, emit, GLYPHS, pawPads, HEX, HOLD_HEX, price };
+window.PW = { state, subs, seq, cycle, emit, GLYPHS, pawPads, HEX, HOLD_HEX, price, describe, cartItem };
 render();
 window.studioFail = m => { $("loadmsg").previousElementSibling.textContent = "The 3D view is unavailable"; $("loadmsg").textContent = m; };
 </script>
@@ -587,6 +628,8 @@ function start() {
   /* ---------- CLASSIC COLLAR. x, y, z below are multiples of the strap width, read off the lilac close-up and the size line-up. ---------- */
   const SCALE = { XS: .86, S: .93, M: 1, L: 1.07, XL: 1.14 }, WIDE = { XS: .73, S: .79, M: 1, L: 1.12, XL: 1.15 };
   const collar = new THREE.Group(), gear = new THREE.Group(), charmGroup = new THREE.Group(), dropGroup = new THREE.Group(); table.add(collar); collar.add(gear, charmGroup, dropGroup);
+  /* The main product stands alone. Only the "My set" camera brings the bundle items in around it. */
+  let VIS = {}; const seen = () => { const set = S.cam === "set" && (S.pair || S.harness || S.holder); return { set, collar: S.place === "collar" || (set && S.pair), leash: S.place === "leash" || (set && S.pair), harness: set && S.harness, holder: set && S.holder }; };
   let C = null;                                                // current collar metrics
   function rivet(path, W, s, z) {
     const R = .205 * W, H = .06 * W, prof = [[0, H]]; for (let i = 1; i <= 7; i++) { const u = i / 7 * .84; prof.push([R * u, H * (1 - .22 * u * u)]); } const e = prof[prof.length - 1]; for (let i = 1; i <= 5; i++) { const a = i / 5 * PI / 2; prof.push([e[0] + (R - e[0]) * Math.sin(a), e[1] * Math.cos(a)]); } prof.push([R, -.05 * W]);
@@ -667,7 +710,7 @@ function start() {
     [...born.keys()].forEach(k => { if (k.startsWith(tag) && !keep.has(k)) born.delete(k); });
   }
   function layoutCharms() {
-    const seq = PW.seq(), on = seq.length && (S.place !== "leash" || !S.leash) ? seq : []; layout = arrange(on, 2 * C.zone); nameHalf = layout.total / 2; C.lift = Math.max(.735 * C.W, ...layout.f.map(f => f.h / 2 * layout.k)) + .002; collar.position.y = C.lift;   // rests on whichever part is tallest
+    const seq = PW.seq(), on = S.place === "collar" ? seq : []; layout = arrange(on, 2 * C.zone); nameHalf = layout.total / 2; C.lift = Math.max(.735 * C.W, ...layout.f.map(f => f.h / 2 * layout.k)) + .002; collar.position.y = C.lift;   // rests on whichever part is tallest
     fillCharms(charmGroup, on, layout, s => ({ rho: C.rho, pose: m => poseOn(m, C.path, s, C.T / 2 + .0008) }), "c");
     if (contact.m) { contact.m.geometry.dispose(); collar.remove(contact.m); contact.m = null; }
     if (on.length) {                                           // baked contact shade on the strap, from the real silhouettes
@@ -675,7 +718,7 @@ function start() {
       layout.at.forEach((a, i) => { x.beginPath(); layout.f[i].rings.forEach(r => { r.forEach((p, j) => { const X = (a + p[0] * layout.k + span / 2) * sx - 4000, Y = 128 - p[1] * layout.k * sy; j ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.closePath(); }); x.fill("evenodd"); }); x.restore(); contact.t.needsUpdate = true;
       const g = new THREE.PlaneGeometry(span, C.W * .93, 90, 1); g.translate(0, 0, C.T / 2 + .0006); contact.m = mesh(bend(g, C.path, 0), contact.mat, collar, false);
     }
-    if (S.leash) layoutLeashCharms();
+    if (VIS.leash) layoutLeashCharms();
   }
 
   /* ---------- WATER BEADS ---------- */
@@ -707,39 +750,49 @@ function start() {
     const im = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.0042, .017, 3, 6).rotateZ(PI / 2), threadMat, D.length), m = new THREE.Matrix4(); D.forEach((d, i) => im.setMatrixAt(i, m.makeRotationZ(d[2]).setPosition(d[0], d[1], 0))); im.receiveShadow = true; parent.add(im); return im;
   }
 
-  /* ---------- MATCHING LEASH: coiled on its edge, satin silver snap hook ---------- */
-  const leash = new THREE.Group(), leashCharms = new THREE.Group(); let leashAt = null, LW = .36, LT = .05; table.add(leash); leash.visible = false;
-  function buildLeash() {
-    const te = 1.15, turns = 4.6, P = [[.63, -.12], [.5, -.55], [.12, -.9], [-.25, -.98]], rOf = t => 1.36 - (te - t) / TAU * .083 + .07 * sstep(te - 4.2, te, t);
-    for (let t = te - turns * TAU + .1; t < te - .001; t += .22) P.push([rOf(t) * Math.sin(t), rOf(t) * Math.cos(t)]);
-    const e = [rOf(te) * Math.sin(te), rOf(te) * Math.cos(te)], d = [Math.cos(te), -Math.sin(te)], nn = [Math.sin(te), Math.cos(te)], tip = (l, o) => [e[0] + d[0] * l + nn[0] * o, e[1] + d[1] * l + nn[1] * o], L0 = .8;
-    const F = edgeFrames(P.concat([tip(0, 0), tip(.25, .015), tip(.5, .02), tip(L0 - .08, .005), tip(L0, .03), tip(L0 + .035, .06), tip(L0, .095), tip(L0 - .1, .09), tip(.5, .078), tip(.18, .068)]), false, .07);
+  /* ---------- CLASSIC LEASH: coiled on its edge, with the working end drawn round the front so the name faces the viewer. Satin silver snap hook. ---------- */
+  const leash = new THREE.Group(), leashCharms = new THREE.Group(); let leashAt = null, LW = .36, LT = .05, leashHalf = 0, LP = null; table.add(leash); leash.visible = false;
+  const LRUN = 2.7, LIFT = .068;                               // radius of the front run; charms are taller than the strap, so they prop it up a touch
+  function buildLeash(half) {
+    leash.traverse(o => { if (o.geometry && !o.userData.keep) o.geometry.dispose(); }); leash.clear(); leashHalf = half;
+    const cx = -.16, tc = -2, turns = 3.7, z0 = 1.72, rOf = t => 1.2 - (tc - t) / TAU * .083, P = [[cx + .52, -.1], [cx + .42, -.46], [cx + .1, -.7]];
+    for (let t = tc - turns * TAU; t < tc + .001; t += .22) P.push([cx + rOf(t) * Math.sin(t), rOf(t) * Math.cos(t)]);
+    const nCoil = P.length, a1 = (half + .1) / LRUN, arc = a => [LRUN * Math.sin(a), z0 - LRUN + LRUN * Math.cos(a)], S0 = arc(-a1), xL = Math.min(cx - 1.4, S0[0] - .5), pc = P[nCoil - 1];
+    P.push([xL, lerp(pc[1], S0[1], .45)], [xL + .14, S0[1] - .36]); const nRun = Math.ceil(a1 * 2 / .14); for (let i = 0; i <= nRun; i++) P.push(arc(lerp(-a1, a1, i / nRun)));
+    const E = arc(a1), phi = -1.42, e = E.slice(), bendN = 7, dA = (-phi - a1) / bendN;                // then it rounds the corner and lies back beside the coil
+    for (let i = 0; i < bendN; i++) { const h = a1 + (i + .5) * dA; e[0] += .5 * dA * Math.cos(h); e[1] -= .5 * dA * Math.sin(h); if (i < bendN - 1) P.push(e.slice()); }
+    const d = [Math.cos(phi), Math.sin(phi)], nn = [-Math.sin(phi), Math.cos(phi)], tip = (l, o) => [e[0] + d[0] * l + nn[0] * o, e[1] + d[1] * l + nn[1] * o], L0 = .6, te = -phi;
+    const F = edgeFrames(P.concat([tip(0, 0), tip(.2, .015), tip(.38, .02), tip(L0 - .08, .005), tip(L0, .03), tip(L0 + .035, .06), tip(L0, .095), tip(L0 - .1, .09), tip(.36, .078), tip(.1, .068)]), false, .07);
+    const acc = [0]; F.forEach((f, i) => { if (i) acc.push(acc[i - 1] + f.p.distanceTo(F[i - 1].p)); });
+    let i0 = 0, i1 = F.length - 1; while (F[i1].p.x > 0) i1--; F.forEach((f, i) => { if (i < i1 && Math.hypot(f.p.x - pc[0], f.p.z - pc[1]) < .08) i0 = i; });
+    F.forEach((f, i) => { f.p = f.p.clone(); f.p.y = LIFT * sstep(acc[i0], acc[i0] + 1.3, acc[i]); });
+    for (let k = 0; k < 2; k++) { const n = F.map(f => f.n.clone()); for (let i = 1; i < F.length - 1 && acc[i] < acc[i1] + half + .9; i++) F[i].n = n[i - 1].add(n[i + 1]).addScaledVector(F[i].n, 2).normalize(); }   // even shading along the run
     const body = new THREE.Group(); body.position.y = LW / 2 + .004; leash.add(body);
-    mesh(geo(strapSolid(F, LW, LT, false, (f, y, n) => { const r = Math.hypot(f.p.x, f.p.z), depth = r < 1.34 ? .62 : 1; return lerp(depth, 1, sstep(.1, .5, y / LW)) * lerp(.85, 1, sstep(-.5, 0, y / LW)); }), true), strapMat, body);
-    const st = new THREE.Group(), a = Math.atan2(nn[0], nn[1]), c = tip(.42, .078 + LT / 2 + .001); put(st, c[0], 0, c[1], a); boxX(st, .22, .2); body.add(st);
+    mesh(geo(strapSolid(F, LW, LT, false, (f, y, n) => { const r = Math.hypot(f.p.x - cx, f.p.z), depth = r < 1.17 ? .62 : 1; return lerp(depth, 1, sstep(.1, .5, y / LW)) * lerp(.85, 1, sstep(-.5, 0, y / LW)); }), true), strapMat, body);
+    const st = new THREE.Group(), a = Math.atan2(nn[0], nn[1]), c = tip(.27, .078 + LT / 2 + .001); put(st, c[0], LIFT, c[1], a); boxX(st, .22, .2); body.add(st);
     /* wrist loop inside the coil, with its little clip */
     mesh(geo(strapSolid(edgeFrames([[-.62, .12], [-.42, -.42], [.08, -.66], [.52, -.42], [.6, .1], [.3, .5], [-.12, .62], [-.5, .5]], true, .06), LW, LT, true), true), strapMat, body);
     const clip = new THREE.Group(); put(clip, -.6, 0, .28, -1.95); body.add(clip);
     const cb = { bs: .035, bt: .035, bb: .02, low: .8 }; put(plate(rpoly([[-.2, -.21, .05], [.06, -.21, .05], [.06, .21, .05], [-.2, .21, .05]], 1), [], .14, cb, bodyMat, clip), 0, 0, -.07); put(plate(rpoly([[.075, -.2, .04], [.26, -.2, .07], [.26, .2, .07], [.075, .2, .04]], 1), [], .13, cb, bodyMat, clip), 0, 0, -.065);
     /* snap hook: rectangular swivel eye, collar, teardrop body with its gate */
-    const hook = new THREE.Group(), hp = tip(L0 + .0, .06); put(hook, hp[0], 0, hp[1], te); body.add(hook); const w = LW;
+    const hook = new THREE.Group(), hp = tip(L0 + .0, .06); put(hook, hp[0], LIFT, hp[1], -phi); body.add(hook); const w = LW;
     const eye = [[0, -.5], [0, 0], [0, .5], [.05, .6], [.16, .63], [.4, .6], [.56, .46], [.62, .2], [.62, -.2], [.56, -.46], [.4, -.6], [.16, -.63], [.05, -.6]].map(p => new V3(p[0] * w, p[1] * w, 0));
     mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(eye, true, "centripetal"), 90, .068 * w, 14, true), metal, hook);
     const lathe = pr => { const g = new THREE.LatheGeometry(pr.map(p => new THREE.Vector2(p[0] * w, p[1] * w)), 30); g.rotateZ(-PI / 2); return mesh(g, metal, hook); };
     lathe([[0, .46], [.15, .46], [.17, .49], [.17, .56], [.2, .6], [.2, .69], [.13, .73], [.13, .8], [.2, .83], [.21, .9], [.17, .95], [.14, 1.2], [0, 1.2]]);
     const jaw = new THREE.Group(); jaw.position.x = 1.0 * w; jaw.rotation.set(-PI / 2, .055, 0, "YXZ"); hook.add(jaw);
     const q = (r) => r.map(p => [p[0] * w, p[1] * w]); put(plate(q(hull2(.12, .17, 1.62, .66, 26)), [{ r: q(hull2(.62, .10, 1.62, .42, 22)), b: .1 * w }], .24 * w, { bs: .11 * w, bt: .11 * w, bb: .1 * w, low: 1, hole: 1, seg: 8 }, metal, jaw), 0, 0, -.12 * w);
-    const cut = (x, y, r) => { const m = mesh(new THREE.BoxGeometry(.012, .27 * w, .245 * w), groove, jaw, false); m.position.set(x * w, y * w, 0); m.rotation.z = r; }; cut(.72, .31, -.32); cut(1.78, .53, .2);
+    const cut = (x, y, r) => { const m = mesh(new THREE.CylinderGeometry(.122 * w, .122 * w, .012, 28).rotateZ(PI / 2), groove, jaw, false); m.position.set(x * w, y * w, 0); m.rotation.z = r; }; cut(.72, .264, .33); cut(1.78, .517, -.29);
     const pin = mesh(new THREE.CylinderGeometry(.07 * w, .075 * w, .27 * w, 20).rotateX(PI / 2), metal, jaw); pin.position.set(.32 * w, .1 * w, 0);
-    body.add(leashCharms); const acc = [0]; F.forEach((f, i) => { if (i) acc.push(acc[i - 1] + f.p.distanceTo(F[i - 1].p)); });
-    let c0 = 0; F.forEach((f, i) => { const r = Math.hypot(f.p.x, f.p.z); if (r > 1.36 && !c0 && Math.abs(Math.atan2(f.p.x, f.p.z) + .28) < .06) c0 = acc[i]; });
+    body.add(leashCharms); const c0 = lerp(acc[i1], acc[i1 + 1], -F[i1].p.x / (F[i1 + 1].p.x - F[i1].p.x));
     leashAt = s => { const g = c0 + s; let i = acc.findIndex(v => v > g); i = Math.max(1, i); const u = (g - acc[i - 1]) / (acc[i] - acc[i - 1]), p = F[i - 1].p.clone().lerp(F[i].p, u), n = F[i - 1].n.clone().lerp(F[i].n, u).normalize(); return { p, n }; };
-    leash.position.set(-2.75, 0, -2.35);
+    const hk = (l, o) => [0, .5].map(y => new V3(hp[0] + d[0] * l + nn[0] * o, y, hp[1] + d[1] * l + nn[1] * o)), hookPts = [-.45, .1, .6, 1.12].flatMap(l => [-.22, .22].flatMap(o => hk(l, o)));
+    const line = F.filter((f, i) => i % 2 === 0).map(f => f.p); LP = { line, hook: hookPts, all: line.flatMap(p => [new V3(p.x, 0, p.z), new V3(p.x, LW, p.z)]).concat(hookPts), name: [-1, -.5, 0, .5, 1].flatMap(q => { const p = arc(q * (half + .1) / LRUN); return [0, .56].map(y => new V3(p[0], y, p[1])); }).concat(hookPts.concat(line.filter(p => p.x > 0)).flatMap(p => [p, new V3(-p.x, p.y, p.z)])) };
   }
   function layoutLeashCharms() {
-    const seq = S.place === "collar" ? [] : PW.seq(), lay = arrange(seq, 2.9); if (lay.k > .66) { const f = .66 / lay.k; lay.at = lay.at.map(v => v * f); lay.k = .66; }
-    fillCharms(leashCharms, seq, lay, s => { const f = leashAt(s); return { rho: 1.40, pose: m => { m.position.copy(f.p).addScaledVector(f.n, LT / 2); m.rotation.y = Math.atan2(f.n.x, f.n.z); } }; }, "l");
-    leashCharms.position.y = seq.length ? .07 : 0;
+    const seq = S.place === "leash" ? PW.seq() : [], lay = arrange(seq, 3.7); if (lay.k > .66) { const f = .66 / lay.k; lay.at = lay.at.map(v => v * f); lay.total *= f; lay.k = .66; }
+    const half = Math.max(.72, Math.ceil(lay.total / 2 * 10) / 10); if (half !== leashHalf) buildLeash(half);
+    fillCharms(leashCharms, seq, lay, s => { const f = leashAt(s); return { rho: LRUN + LT / 2, pose: m => { m.position.copy(f.p).addScaledVector(f.n, LT / 2 + .0008); m.rotation.y = Math.atan2(f.n.x, f.n.z); } }; }, "l");
   }
 
   /* ---------- STEP-IN HARNESS: laid flat as in the product flat-lay. Every fitting is colour-matched. ---------- */
@@ -793,10 +846,10 @@ function start() {
   function drawGround() {
     const x = ground.c.getContext("2d"), k = 1024 / 14, X = v => (v + 7) * k, Z = v => (v + 1 + 7) * k; x.clearRect(0, 0, 1024, 1024);
     const soft = (blur, a, draw) => { x.save(); x.shadowColor = "rgba(84,54,48," + a + ")"; x.shadowBlur = blur; x.shadowOffsetX = 3000; x.translate(-3000, 0); x.lineCap = x.lineJoin = "round"; draw(); x.restore(); };
-    const ring = w => { x.lineWidth = w; x.beginPath(); for (let i = 0; i <= 120; i++) { const f = C.path.at(i / 120 * C.path.L); x.lineTo(X(f.x), Z(f.z)); } x.stroke(); };
-    soft(40, .34, () => ring(16)); soft(12, .30, () => ring(9));
-    if (S.leash) soft(20, .4, () => { x.lineWidth = 26; x.beginPath(); x.arc(X(leash.position.x), Z(leash.position.z), 1.2 * k, 0, TAU); x.stroke(); });
-    if (S.holder) soft(22, .5, () => { x.beginPath(); x.ellipse(X(3.05), Z(.35), .85 * k, .42 * k, -.16, 0, TAU); x.fill(); });
+    const ring = w => { x.lineWidth = w; x.beginPath(); for (let i = 0; i <= 120; i++) { const f = C.path.at(i / 120 * C.path.L); x.lineTo(X(f.x + collar.position.x), Z(f.z + collar.position.z)); } x.stroke(); };
+    if (VIS.collar) { soft(40, .34, () => ring(16)); soft(12, .30, () => ring(9)); }
+    if (VIS.leash) { const run = w => { x.lineWidth = w; x.beginPath(); LP.line.forEach(p => x.lineTo(X(p.x + leash.position.x), Z(p.z + leash.position.z))); x.stroke(); }; soft(34, .3, () => run(14)); soft(10, .28, () => run(7)); }
+    if (VIS.holder) soft(22, .5, () => { x.beginPath(); x.ellipse(X(holder.position.x), Z(holder.position.z), .85 * k, .42 * k, -.16, 0, TAU); x.fill(); });
     ground.t.needsUpdate = true;
   }
 
@@ -847,28 +900,35 @@ function start() {
   const view = { yaw: -.45, el: .3, d: 9, t: new V3() }, goal = { yaw: 0, el: .3, d: 9, t: new V3() }; let from = null, moveT = 1, zoom = 1, dirty = true, shadowDirty = true, auto = true, spinV = 0, flingY = 0, flingE = 0;
   const box = (x0, x1, y0, y1, z0, z1) => { const o = []; [x0, x1].forEach(x => [y0, y1].forEach(y => [z0, z1].forEach(z => o.push(new V3(x, y, z))))); return o; };
   const ringPts = (r, h) => { const o = []; for (let i = 0; i < 24; i++) [0, h].forEach(y => o.push(new V3(r * Math.sin(i / 24 * TAU), y, r * Math.cos(i / 24 * TAU)))); return o; };
-  function allPts() { let p = ringPts(C.R + .2, C.lift * 2); if (S.leash) p = p.concat(box(-4.3, -.3, 0, .4, -4.0, -.9)); if (S.harness) p = p.concat(box(.3, 4.8, 0, .1, -4.6, -1.0)); if (S.holder) p = p.concat(box(2.0, 4.2, 0, .5, -.6, .95)); return p; }
+  const shift = (p, o) => p.map(q => q.clone().add(new V3(o.position.x, 0, o.position.z)));
+  function allPts() { let p = []; if (VIS.collar) p = p.concat(shift(ringPts(C.R + .2, C.lift * 2), collar)); if (VIS.leash) p = p.concat(shift(LP.all, leash)); if (VIS.harness) p = p.concat(shift(box(-2.2, 2.3, 0, .1, -1.85, 1.75), harness)); if (VIS.holder) p = p.concat(shift(box(-1.05, 1.15, 0, .5, -.95, .6), holder)); return p; }
   const Y = new V3(0, 1, 0);
   function fit(pts, yaw, el, mx, my) {                         // smallest distance that keeps every point inside the frame
     const q = pts.map(p => p.clone().applyAxisAngle(Y, yaw)), R3 = new V3(1, 0, 0), D = new V3(0, Math.sin(el), Math.cos(el)), U = new V3(0, Math.cos(el), -Math.sin(el));
     const tv = Math.tan(camera.fov * PI / 360) / my, th = Math.tan(camera.fov * PI / 360) * camera.aspect / mx, t = new V3(); let d = 9;
     q.forEach(p => t.add(p)); t.divideScalar(q.length);
     for (let k = 0; k < 14; k++) { let l = 1e9, r = -1e9, b = 1e9, u = -1e9; q.forEach(p => { const v = p.clone().sub(t), z = d - v.dot(D), x = v.dot(R3) / z, y = v.dot(U) / z; l = Math.min(l, x); r = Math.max(r, x); b = Math.min(b, y); u = Math.max(u, y); }); t.addScaledVector(R3, (l + r) / 2 * d).addScaledVector(U, (b + u) / 2 * d); d *= lerp(1, Math.max((r - l) / 2 / th, (u - b) / 2 / tv), .8); }
+    t.addScaledVector(U, -d * Math.tan(camera.fov * PI / 360) * .07);                       // sit a touch high, clear of the camera buttons
     return { yaw, el, d, t };
   }
   function goalFor(id) {
-    const set = S.leash || S.harness || S.holder, tall = camera.aspect < 1.05, h = C.lift * 2;
+    const set = VIS.set, tall = camera.aspect < 1.25, h = C.lift * 2;
+    if (set) return fit(allPts(), -.1, .7, 1.08, 1.36);
+    if (S.place === "leash") {
+      if (id === "buckle") { const g = fit(shift(LP.hook, leash), -1.3, .36, 1.5, 1.6); g.t.y += .22; return g; }
+      if (id === "hero") return fit(shift(LP.all, leash), -.42, .62, 1.06, 1.42);
+      const g = fit(shift(LP.name, leash), 0, .42, 1.02, 1.62); g.t.x = 0; return g;             // the name stays dead centre
+    }
     if (id === "front") { const a = Math.min(PI / 2, Math.max(nameHalf, .8) / C.R + .04), r = C.R + .2; return fit([-1, -.7, -.35, 0, .35, .7, 1].flatMap(q => [0, h].map(y => new V3(r * Math.sin(q * a), y, r * Math.cos(q * a)))), 0, .13, 1.1, 1.7); }
     if (id === "buckle") { const c = PI - .10, r = C.R; return fit([-1.12, -.5, 0, .4, .56].flatMap(a => [0, h].map(y => new V3(r * Math.sin(c + a), y, r * Math.cos(c + a)))), -c, .2, 1.14, 1.75); }
-    if (id === "top") return fit(allPts(), set ? 0 : -.12, 1.5, 1.14, 1.34);
-    return set ? fit(allPts(), -.16, .66, 1.08, 1.32) : fit(allPts(), -.30, .32, tall ? 1.1 : 1.2, 1.5);
+    return fit(allPts(), (tall ? -.2 : -.30) * clamp((1 - nameHalf / C.R) / .18, 0, 1), .32, tall ? 1.08 : 1.2, 1.5);
   }
   function go(id, now) { const g = goalFor(id); zoom = 1; auto = true; g.yaw = view.yaw + Math.atan2(Math.sin(g.yaw - view.yaw), Math.cos(g.yaw - view.yaw)); Object.assign(goal, g); flingY = flingE = 0; if (now || calm) { view.yaw = g.yaw; view.el = g.el; view.d = g.d; view.t.copy(g.t); moveT = 1; shadowDirty = dirty = true; } else { from = { yaw: view.yaw, el: view.el, d: view.d, t: view.t.clone() }; moveT = 0; } }
   const placeCam = () => { const d = view.d * zoom; camera.position.set(view.t.x, view.t.y + d * Math.sin(view.el), view.t.z + d * Math.cos(view.el)); camera.up.set(0, 1, 0); camera.lookAt(view.t); table.rotation.y = view.yaw; };
 
   /* ---------- drag, pinch, wheel, keys, tap a letter ---------- */
   const ptr = new Map(); let moved = 0, pinch = 0; const ray = new THREE.Raycaster();
-  const hit = e => { const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera); const o = ray.intersectObjects([charmGroup, gear].concat(leash.visible ? [leashCharms] : []), true)[0]; return o && o.object.userData.key !== undefined ? o.object.userData.key : null; };
+  const hit = e => { const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera); const o = ray.intersectObjects((collar.visible ? [charmGroup, gear] : []).concat(leash.visible ? [leash] : []), true)[0]; return o && o.object.userData.key !== undefined ? o.object.userData.key : null; };
   const free = () => { if (moveT < 1) { moveT = 1; } auto = false; };
   canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; flingY = flingE = 0; canvas.classList.add("drag"); });
   canvas.addEventListener("pointermove", e => {
@@ -879,23 +939,32 @@ function start() {
   });
   const up = e => { if (!ptr.delete(e.pointerId)) return; pinch = 0; canvas.classList.remove("drag"); if (e.type === "pointerup" && moved < 5) { flingY = flingE = 0; const k = hit(e); if (k !== null) PW.cycle(k); } if (calm) flingY = flingE = 0; };
   canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
-  canvas.addEventListener("wheel", e => { e.preventDefault(); zoom = clamp(zoom * Math.exp(e.deltaY * .001), .45, 1.7); dirty = true; }, { passive: false });
+  canvas.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); zoom = clamp(zoom * Math.exp(e.deltaY * .001), .45, 1.7); dirty = true; }, { passive: false });
   canvas.addEventListener("keydown", e => { const k = { ArrowLeft: [-.14, 0], ArrowRight: [.14, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key]; if (k) { e.preventDefault(); free(); view.yaw += k[0]; view.el = clamp(view.el + k[1], .03, 1.52); shadowDirty = dirty = true; } else if (e.key === "+" || e.key === "=") { zoom = clamp(zoom * .9, .45, 1.7); dirty = true; } else if (e.key === "-") { zoom = clamp(zoom / .9, .45, 1.7); dirty = true; } });
 
   /* ---------- state -> scene ---------- */
   let last = {}; const built = {};
   function sync(first) {
-    const ch = k => first === true || last[k] !== S[k], shape = JSON.stringify(PW.seq()) + S.size + S.place + S.leash, set = [S.leash, S.harness, S.holder].join();
+    const ch = k => first === true || last[k] !== S[k], v = VIS = seen(), shape = JSON.stringify(PW.seq()) + S.size + S.place + v.leash, set = Object.values(v).join();
     if (ch("collar")) setGear(HEX[S.collar], first === true);
     if (ch("holderCol")) { setHolder(HOLD_HEX[S.holderCol], first === true); clipOns.a.visible = S.holderCol !== "Pastel Green"; clipOns.b.visible = !clipOns.a.visible; shadowDirty = true; }
     if (ch("size")) buildCollar(S.size);
-    [["leash", leash, buildLeash], ["harness", harness, buildHarness], ["holder", holder, buildHolder]].forEach(([k, g, f]) => { if (S[k] && !built[k]) { f(); built[k] = true; } g.visible = S[k]; });
+    [["harness", harness, buildHarness], ["holder", holder, buildHolder]].forEach(([k, g, f]) => { if (v[k] && !built[k]) { f(); built[k] = true; } g.visible = v[k]; });
+    collar.visible = v.collar; leash.visible = v.leash; const far = S.place === "leash";           // the main product keeps the centre, its partner sits behind on the left
+    collar.position.x = far ? -2.75 : 0; collar.position.z = far ? -2.5 : 0; leash.position.set(far ? 0 : -2.7, 0, far ? -.35 : -2.6); harness.position.x = far ? 3.5 : 2.5; holder.position.x = far ? 3.7 : 3.05;
     const reshape = last.shape !== shape; if (reshape) layoutCharms();
-    if (ch("size") || last.set !== set) { reach = S.leash || S.harness ? 6.2 : S.holder ? 4.4 : C.R + .75; drawGround(); if (look) applyLook(); }
+    if (ch("size") || last.set !== set) { reach = v.set ? (v.harness ? 6.6 : 5.6) : v.leash ? 3.3 : C.R + .75; if (look) applyLook(); }
+    if (reshape || ch("size") || last.set !== set) drawGround();
     if (reshape || ch("wet")) makeDrops();
     setLight(S.light, first === true);
-    if (first === true) go(S.cam, true); else if (last.camTick !== S.camTick) go(S.cam); else if (auto && (ch("size") || last.set !== set || (reshape && S.cam === "front"))) go(S.cam);
+    if (first === true) go(S.cam, true); else if (last.camTick !== S.camTick) go(S.cam); else if (auto && (ch("size") || last.set !== set || reshape)) go(S.cam);
     last = Object.assign({}, S, { shape, set }); shadowDirty = dirty = true;
+  }
+  /* collar <-> leash: fade out, swap on the table, turn back in */
+  let swapT = 0;
+  function swapSync() {
+    clearTimeout(swapT); if (S.place === last.place || calm) { canvas.classList.remove("swap"); return sync(); }
+    canvas.classList.add("swap"); swapT = setTimeout(() => { sync(); go(S.cam, true); if (!software) { view.yaw += .7; view.d *= 1.12; go(S.cam); } draw(); canvas.classList.remove("swap"); }, 180);
   }
   function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (C && auto) go(S.cam, true); dirty = true; }
   function draw() { placeCam(); if (shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; } renderer.render(scene, camera); }
@@ -912,12 +981,12 @@ function start() {
     if (!dirty) return; dirty = false; draw();
     if (wasBusy && !software) { if (dt > .034) slow++; else if (dt < .02) { fast++; slow = Math.max(0, slow - .5); } if (slow > 24 && dpr > 1) { dpr = Math.max(1, dpr - .35); renderer.setPixelRatio(dpr); resize(); slow = 0; } }   // step the resolution down on slower phones
   }
-  PW.snapshot = () => { const w = 1800, h = 1800, a = camera.aspect, pr = renderer.getPixelRatio(), keep = { yaw: view.yaw, el: view.el, d: view.d, t: view.t.clone() }; renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = 1; camera.updateProjectionMatrix(); if (a > 1) view.d *= Math.min(a, 1.35); draw(); const u = canvas.toDataURL("image/png"); renderer.setPixelRatio(pr); camera.aspect = a; Object.assign(view, keep); renderer.setSize(stage.clientWidth, stage.clientHeight, false); camera.updateProjectionMatrix(); draw(); return u; };
+  PW.snapshot = size => { const w = size || 1800, h = w, a = camera.aspect, pr = renderer.getPixelRatio(), keep = { yaw: view.yaw, el: view.el, d: view.d, t: view.t.clone() }; renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = 1; camera.updateProjectionMatrix(); if (a > 1) view.d *= Math.min(a, 1.35); draw(); const u = canvas.toDataURL("image/png"); renderer.setPixelRatio(pr); camera.aspect = a; Object.assign(view, keep); renderer.setSize(stage.clientWidth, stage.clientHeight, false); camera.updateProjectionMatrix(); draw(); return u; };
 
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); studioFail("The graphics card reset. Reload the page to bring the studio back."); loadEl.classList.remove("off"); });
   logoLoaded.then(() => {
     const w = stage.clientWidth || 800, h = stage.clientHeight || 600; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    sync(true); PW.subs.push(sync); new ResizeObserver(resize).observe(stage); draw(); dirty = true; requestAnimationFrame(frame); loadEl.classList.add("off"); PW.ready = true;
+    sync(true); PW.subs.push(swapSync); new ResizeObserver(resize).observe(stage); draw(); dirty = true; requestAnimationFrame(frame); loadEl.classList.add("off"); PW.ready = true;
   }).catch(e => { console.error(e); studioFail("Something went wrong while building it. You can still design and order here."); });
 }
 </script>
